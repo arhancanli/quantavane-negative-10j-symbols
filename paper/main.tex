@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\HH}{\mathbb H}\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}\newcommand{\La}{\Lambda}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Res}{\operatorname{Res}}\newcommand{\nn}[2]{\lVert #1\rVert_{#2}}\newcommand{\sq}[4]{[#1;#2;#3;#4]}
+\emergencystretch=2em
+\title{Lorentzian 10j symbols can be negative}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Baez and Christensen conjectured in 2001 that the Lorentzian 10j symbols, the vertex amplitudes of the Lorentzian Barrett--Crane spin foam model, are never negative for arbitrary nonnegative real labels. We show that this is false. The symbol with $p_{13}=p_{14}=p_{15}=4$, $p_{23}=p_{24}=p_{25}=1$, $p_{34}=p_{35}=p_{45}=0$ is negative for some value of the last label $p_{12}$. These labels violate the tetrahedron inequalities. Negative symbols also occur where all five tetrahedron inequalities hold strictly: for $p_{13}=p_{14}=p_{15}=\frac{119}5$, $p_{23}=p_{24}=p_{25}=20$, $p_{34}=p_{35}=p_{45}=2$ and some $p_{12}$ between $0$ and $60$, and in a family of labels that tends to infinity. As a consequence, for every finite simplicial 4-complex with at least one 4-simplex the Barrett--Crane amplitude at fixed labels takes both signs on open sets of labels. The proofs are by hand, except for the signs of explicit sums and integrals, which are certified by computer in exact and ball arithmetic. The theorem of Cherrington and Christensen, that the amplitude integrated over the labels is nonnegative for closed 4-manifolds, is not affected. The results concern this one model; nothing is claimed about the EPRL--FK model.
+\end{abstract}
+
+\section{The question and the results}\label{intro}
+\subsection*{The symbols}
+Let $\HH$ be hyperbolic 3-space with curvature $-1$, $d(x,y)$ its distance and $dx$ its volume. For $p\ge0$ let
+\[K_p(x,y)=\frac{\sin(p\,r)}{p\,\sinh r},\quad r=d(x,y),\qquad K_0(x,y)=\frac r{\sinh r}.\]
+The \emph{Lorentzian 10j symbol} with labels $p_{ij}\ge0$, $1\le i<j\le5$, is \cite{BC,BaCh,BB}
+\begin{equation}\label{T}
+T(p)=\frac1{(2\pi^2)^4}\int_{\HH^4}\prod_{1\le i<j\le5}K_{p_{ij}}(x_i,x_j)\,dx_2\,dx_3\,dx_4\,dx_5,\qquad x_1\ \text{fixed}.
+\end{equation}
+It is the vertex amplitude of the Lorentzian Barrett--Crane model \cite{BC}. The five nodes belong to the five tetrahedra of a 4-simplex and the ten labels to its ten triangles. The labels are ``arbitrary nonnegative real numbers'' \cite[Section 3]{BaCh}. We say that the \emph{tetrahedron inequalities hold strictly} if at every node $i$ each of the four labels $p_{ij}$ is smaller than the sum of the other three. We write $\sq pabc$ for the labels
+\[p_{12}=p,\quad p_{13}=p_{14}=p_{15}=a,\quad p_{23}=p_{24}=p_{25}=b,\quad p_{34}=p_{35}=p_{45}=c .\]
+For $p,c>0$ and $a\ge b>0$ the tetrahedron inequalities of $\sq pabc$ hold strictly if and only if $p<3b$ and $a-b<2c$. (Nodes 1 and 2 give $p<3a$ and $p<3b$, the nodes 3, 4, 5 give $a<b+2c$; the others are trivial.)
+
+\subsection*{The conjecture}
+Baez and Christensen \cite{BaCh} proved that the amplitudes of closed spin foams in the Riemannian Barrett--Crane model are nonnegative. For the Lorentzian model they wrote in the introduction of ``our conjecture that the Lorentzian $10j$ symbols are always nonnegative'', and also conjectured that ``the nonnegativity of spin foam amplitudes holds for the Lorentzian model''. The evidence was a numerical computation for eight sets of labels. Of two of them, both outside the tetrahedron inequalities, they say below their Table 2 that the values are ``consistent with them being zero or even negative'', and they explain why such symbols should be very small. The conjecture is stated for all labels, without this exception. We make no claim about these two values. Cherrington and Christensen \cite{CC} proved in 2005 that the amplitude \emph{integrated} over all labels is nonnegative for every triangulated closed 4-manifold, for several choices of the face and edge amplitudes. About the amplitudes at fixed labels they say that they ``seem to always be non-negative. However, this is still an open question''.
+
+\subsection*{Results}
+\begin{theorem}\label{A}
+The conjecture is false for arbitrary nonnegative labels: $\int_0^\infty p^2\,T\sq p410\dd p<0$. So $T\sq p410<0$ for some $p>0$, and $T<0$ on a non-empty open set of labels that are all positive.
+\end{theorem}
+Only the sign is certified. The value of the integral is $-8.7245\cdot10^{-10}$ in floating point. These labels violate the inequality $4\le1+0+0$ at three nodes. Outside the tetrahedron inequalities the symbols are expected to be very small, because the intertwiners are exponentially damped \cite[Section 3]{BaCh}. So the following theorem is the stronger answer.
+
+\begin{theorem}\label{B}
+There are negative symbols whose five tetrahedron inequalities all hold strictly.
+\begin{itemize}
+\item[(a)] $T\sq p{\frac{119}5}{20}2<0$ for some $p\in(0,60)$, $T\sq p{\frac{124}5}{20}{\frac52}<0$ for some $p\in(0,60)$, and $T\sq p{\frac{169}5}{30}2<0$ for some $p\in(0,90)$.
+\item[(b)] There is $b_0$ such that for every $b\ge b_0$ the symbol $\sq p{b+\frac{24}5}b{\frac52}$ is negative for some $p\in(0,3b)$.
+\end{itemize}
+In all these cases the inequalities are strict for \emph{every} $p$ in the given interval. By continuity $T<0$ on a non-empty open set of labels with strict inequalities.
+\end{theorem}
+
+\begin{theorem}\label{C}
+Let $M$ be a finite simplicial complex of dimension 4 with at least one 4-simplex, for example a triangulated closed 4-manifold. Let the triangles $f$ carry labels $p_f>0$, and let $A_f(p)$ and $A_e(p)$ be any positive functions of the labels, one for each triangle and each tetrahedron. The Barrett--Crane amplitude at fixed labels,
+\[A(M,p)=\prod_fA_f(p)\,\prod_eA_e(p)\,\prod_vT_v(p),\]
+where $T_v$ is the 10j symbol of the ten labels of the 4-simplex $v$, takes both signs: each sign occurs on a non-empty open set of labels which are strict at every tetrahedron of $M$.
+\end{theorem}
+The normalization of Perez and Rovelli \cite{PR}, as given in \cite[Section 2.1]{CC}, is included: there $A_f=1$, the measure for the sum over labels is $p_f^2\,dp_f$, and $A_e$ is the 4-valent symbol $\theta_4$ of the proof of Lemma~\ref{pos}, up to a positive constant. It is positive for positive labels. So the conjecture on spin foam amplitudes is false for every such $M$. The words ``simplicial complex'' are needed. For two 4-simplices glued along their whole boundary the amplitude is a positive factor times $T^2\ge0$.
+
+\emph{What is not given.} Theorems \ref{A} and \ref{B} name nine labels and an interval for the tenth, not ten numbers. In Theorem \ref{B}(b) no value of $b_0$ is given. Table~\ref{tab} lists single symbols with ten given labels. These values are numerical.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}\toprule
+$p_{12};\ p_{13},p_{14},p_{15};\ p_{23},p_{24},p_{25};\ p_{34},p_{35},p_{45}$ & inequalities & $T$ (numerical) & program\\\midrule
+$1;\ 4,4,4;\ 1,1,1;\ 0,0,0$ & violated & $-4.2\cdot10^{-10}$ & \texttt{symbols.py}\\
+$\frac12;\ 6,\frac72,\frac72;\ \frac12,\frac12,\frac12;\ \frac72,\frac72,6$ & strict & $-2.6\cdot10^{-8}$ & \texttt{symbols.py}\\
+$1;\ 7,4,4;\ 1,1,1;\ 4,4,7$ & strict & $-1.2\cdot10^{-9}$ & \texttt{symbols.py}\\
+$\frac92;\ \frac{34}5,\frac{34}5,\frac{34}5;\ 2,2,2;\ \frac52,\frac52,\frac52$ & strict & $-1.11\cdot10^{-11}$ & both\\
+$34;\ \frac{119}5,\frac{119}5,\frac{119}5;\ 20,20,20;\ 2,2,2$ & strict & $-2.6\cdot10^{-18}$ & \texttt{float\_check.py}\\
+$\frac12;\ 6,5,5;\ \frac12,\frac12,\frac12;\ 5,5,6$ & strict & $+3.6\cdot10^{-8}$ & \texttt{symbols.py}\\
+all labels $1$ & strict & $+9.54\cdot10^{-3}$ & both\\
+all labels $2$ & strict & $+9.14\cdot10^{-6}$ & both\\\bottomrule
+\end{tabular}
+\caption{Numerical values in floating point, without error bounds; the last digit is uncertain. No theorem uses them. The published values \cite{BaCh} for equal labels $1$ and $2$ are $9.526(1)\cdot10^{-3}$ and $9.095(8)\cdot10^{-6}$. Ours are larger by $0.14$ and $0.5$ per cent. This is more than the quoted statistical errors, and we do not know the reason.}\label{tab}
+\end{table}
+
+\subsection*{Where the sign comes from}
+If $T\ge0$ for all values of $p_{12}$, then the rest of the diagram, as a function of the points $x_1$ and $x_2$, is a positive definite kernel, and its value at $x_1=x_2$ is nonnegative. At $x_1=x_2$ the diagram is a tetrahedral network, and the angular integrals leave one sum of cubes of one-dimensional integrals. For $p_{34}=p_{35}=p_{45}=c$ these are essentially the cosine transforms of the functions $f_l^c(d)^2$ of Lemma~\ref{rad}. For $l\ge1$ the function $f_l^c$ vanishes at $d=0$, so $(f_l^c)^2$ is not positive definite and its cosine transform changes sign. We choose the frequency $a-b$ where the term $l=1$ is negative and dominates. In the Riemannian model the amplitude is a weighted sum of squares and nothing of this kind can happen.
+
+This average runs over all $p_{12}$, also over those that violate $p_{12}<3b$. For Theorem \ref{B} we take $a=b+\delta$ with $\delta$ fixed and $b$ large. Then $x_2$ stays at distance of order $1/b$ from $x_1$, and in the limit $p_{12}/b$ is the length of a vector $\pm n_3\pm n_4\pm n_5$, where $n_j$ is the unit vector from $x_1$ to $x_j$. This length is at most $3$. So the average over $(0,3b)$ has the same limit as the average over all $p_{12}$.
+
+\subsection*{What it means, and what it does not mean}
+\emph{In plain words.} A spin foam model of this type attaches a number to every way of labelling a triangulation. If these numbers are never negative, they can be read as weights, and statistical methods such as the Metropolis algorithm can sample the labels. For the Riemannian Barrett--Crane model this is a theorem, and it was used in simulations \cite{BCHT}. For the Lorentzian model it was a conjecture. It is false: some labels have a negative weight.
+\begin{itemize}
+\item A method that samples the labels of the Lorentzian model has to keep track of signs. The formulation of Cherrington and Christensen in dual variables has a nonnegative integrand \cite{CC} and is not affected.
+\item The negative values in Table~\ref{tab} are small numbers, but so are the positive values at labels of similar size. We have not measured how much the negative region weighs in the sum over labels. We know of no published simulation that samples the labels of the Lorentzian model, and the effect of the negative values on published computations is unknown to us.
+\item The Barrett--Crane model is not the model that is favoured today; that is the EPRL--FK model \cite{EPRL,FK}. We say nothing about it.
+\item Nothing about gravity follows directly. The results neither support nor exclude the Barrett--Crane model.
+\end{itemize}
+
+\subsection*{What may still be true}
+In the following cases we found no negative value, but we tested only a few labels, and we prove nothing.
+\begin{itemize}
+\item \emph{Equal labels:} is $T>0$ whenever all ten labels are equal? For large equal labels Baez, Christensen and Egan predict positive values \cite{BCE}. A.~Sadahiro \cite{Sa} claimed a proof for labels $n+r_{ij}$ with $|r_{ij}|\le\frac14$ and $n\to\infty$.
+\item \emph{Solvable closure:} is $T\ge0$ if there are unit vectors $n_{ij}=-n_{ji}\in\R^3$ with $\sum_jp_{ij}n_{ij}=0$ at every node $i$?
+\item \emph{Large labels:} is $T(\lambda p)>0$ for large $\lambda$ if closure is solvable? For strict labels without this condition we make no statement about the limit $\lambda\to\infty$. In Theorem \ref{B}(b) the labels are not scaled by a common factor.
+\end{itemize}
+The labels of Theorems \ref{A} and \ref{B} say nothing about the last two questions, because closure is not solvable for them. For Theorem \ref{A} this is clear, since closure implies the tetrahedron inequalities. For $\sq pabc$ with $a-b>\sqrt3\,c$ it is seen as follows. Closure at the nodes $3,4,5$ says that $c\,(e_1-e_3)$, $c\,(e_2-e_1)$ and $c\,(e_3-e_2)$, with $e_1=n_{34}$, $e_2=n_{45}$, $e_3=n_{53}$, are equal to $-(a\,n_{j1}+b\,n_{j2})$ for $j=3,4,5$. These vectors have length at least $a-b$. But $|e_1-e_2|^2+|e_2-e_3|^2+|e_3-e_1|^2=9-|e_1+e_2+e_3|^2\le9$, so one of the three distances is at most $\sqrt3$. In Theorem \ref{B} the quotient $(a-b)/c$ is $1.9$ or $1.92$, and $\sqrt3<1.74$.
+
+\subsection*{Related work}
+The model and the closed formulas for the 3-valent and 4-valent symbols used in Lemma~\ref{pos} are due to Barrett and Crane \cite{BC}. Convergence of \eqref{T} is a theorem of Baez and Barrett \cite{BB}; Christensen \cite{Ch} gave a short proof. The asymptotics was studied in \cite{BCE,BS,FL}. Pfeiffer \cite{Pf} proved nonnegativity for compact groups and notes that the Lorentzian case is not covered. Perez's review \cite{P} reports that positivity seems to hold numerically. Willis \cite{W} presented recoupling formulas for the Lorentzian 10j symbol. We have not found an earlier negative value or an earlier answer to the question; Section~\ref{search} says where we looked.
+
+\section{Tools}\label{tools}
+\begin{lemma}\label{conv}
+The integral \eqref{T} converges absolutely. $T$ is continuous on $[0,\infty)^{10}$ and real analytic in the labels. The integral over $x_3,x_4,x_5$ of all factors except $K_{p_{12}}$ converges absolutely also for $x_1=x_2$.
+\end{lemma}
+\begin{proof}
+Let the labels be complex with $|\operatorname{Im}p|\le\eta<\frac1{10}$. Since $|\sin(pr)/p|\le re^{\eta r}$, we have $|K_p|\le Ce^{-(1-2\eta)r}$. For five points let $m$ be the length of a minimal spanning tree. The complete graph $K_5$ is the union of two 5-cycles. A cycle without its longest edge is a spanning tree, so each cycle has length at least $\frac54m$, and $\sum r_{ij}\ge\frac52m$. Hence the integrand is at most $C\sum_\tau\prod_{e\in\tau}e^{-\frac52(1-2\eta)r_e}$, the sum over all spanning trees $\tau$. Integrating leaf after leaf gives a multiple of $(\int_0^\infty\sinh^2r\,e^{-\frac52(1-2\eta)r}dr)^4<\infty$, locally uniformly in $p$. For $x_1=x_2$ there are four points and the three edges at $x_1$ count twice. Each edge of $K_4$ lies in two of its three 4-cycles, each 4-cycle has length at least $\frac43m$, and the three edges at $x_1$ form a spanning tree. So the total length is at least $m+2m=3m$, and $3(1-2\eta)>2$.
+\end{proof}
+
+\begin{lemma}[Collapse]\label{coll}
+Fix all labels except $p=p_{12}$, and let $\Gamma(x_1,x_2)$ be the integral over $x_3,x_4,x_5$ of all factors except $K_{p_{12}}$. Then $p^2T$ is integrable on $(0,\infty)$ and
+\[\int_0^\infty p^2\,T(p)\dd p=(2\pi^2)^{-3}\,\Gamma(x_1,x_1).\]
+\end{lemma}
+\begin{proof}
+$\Gamma$ depends on $r=d(x_1,x_2)$ only. From $|K_{p_{2j}}(x_2,x_j)|\le C(1+r+r_{1j})e^re^{-r_{1j}}$ and Lemma~\ref{conv}, $\Gamma$ is continuous and $|\Gamma|\le C(1+r)^3e^{3r}$. The heat kernel of $\HH$ is
+\[H_t=\frac1{(4\pi t)^{3/2}}\frac r{\sinh r}e^{-t-r^2/4t}=\frac1{2\pi^2}\int_0^\infty p^2e^{-t(1+p^2)}K_p\dd p .\]
+Since $|K_p|\le K_0$, Fubini gives
+\begin{equation}\label{heat}
+\int_\HH H_t(x_1,x_2)\Gamma(x_1,x_2)\dd x_2=\frac{(2\pi^2)^4}{2\pi^2}\int_0^\infty p^2e^{-t(1+p^2)}T(p)\dd p .
+\end{equation}
+For $t\to0$ the left side tends to $\Gamma(x_1,x_1)$.
+
+\emph{Integrability of $p^2T$.} Realize $\HH$ as $\{x\cdot x=1,x^0>0\}$ in Minkowski space, with $x\cdot y=\cosh d(x,y)$, and let $N=(1,n)$, $n\in S^2$. Then
+\begin{equation}\label{null}
+K_p(x,y)=\frac1{4\pi}\int_{S^2}(x\cdot N)^{-1-ip}(y\cdot N)^{-1+ip}\dd n .
+\end{equation}
+The covariant derivatives of $\log(x\cdot N)$ in $x$ are bounded uniformly in $x$ and $n$, because the Lorentz group acts transitively on the pairs $(x,\R_+N)$. So every covariant derivative of $K_p(x,y)$ in $x$ of order $k$ is bounded by $C_k(p)K_0(x,y)$, and
+\[\bigl|\Delta_{x_2}^2\textstyle\prod_{j=3,4,5}K_{p_{2j}}(x_2,x_j)\bigr|\le C\prod_{j=3,4,5}K_0(x_2,x_j).\]
+Since $\Delta K_p=-(1+p^2)K_p$, two integrations by parts in $x_2$ in \eqref{T}, without boundary terms by the same bounds and Lemma~\ref{conv}, give $|T(p)|\le C(1+p^2)^{-2}$. Now let $t\to0$ in \eqref{heat} by dominated convergence.
+\end{proof}
+
+\begin{lemma}[Radial functions]\label{rad}
+Let $(d,e)$ and $(d',e')$ be polar coordinates of $x$ and $y$ around a point of $\HH$. For $p\ge0$ there are real functions $f_l=f_l^p$, positive near $d=0$ for $d>0$, with
+\[K_p(x,y)=\sum_{l\ge0}(2l+1)f_l(d)f_l(d')P_l(e\cdot e'),\qquad f_l(d)=\frac{\omega_l}2\int_{-1}^1\frac{P_l(t)\dd t}{(\cosh d-t\sinh d)^{1+ip}},\quad|\omega_l|=1 .\]
+Put $s_l=\sqrt{l^2+p^2}$. Then:
+\begin{itemize}
+\item[(i)] $f_0=\sin(pd)/(p\sinh d)$ and $s_{l+1}f_{l+1}=(2l+1)\coth d\,f_l-s_lf_{l-1}$; moreover $\sum_l(2l+1)f_l(d)^2=1$.
+\item[(ii)] $I_l^p:=\int_0^\infty f_l(d)^2\dd d=\dfrac{S_l^p}{2l+1}$ with $S_l^p=\sum_{k>l}\dfrac1{k^2+p^2}$, and $S_l^p\le S_l^0<\dfrac1l$ for $l\ge1$.
+\item[(iii)] $|f_l(x+iy)|\le\dfrac{e^{p|y|}}{\cos y}\,\dfrac x{\sinh x}$ for real $x$ and $|y|<\frac\pi2$.
+\item[(iv)] $f_l$ is increasing on $\{d>0:(1+p^2)\sinh^2d\le l(l+1)\}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+With $x=(\cosh d,\sinh d\,e)$ we have $x\cdot N=\cosh d-\sinh d\,e\cdot n$. Expand $(x\cdot N)^{-1-ip}=\sum(2l+1)g_l(d)P_l(e\cdot n)$ and integrate \eqref{null} over $n$. This gives the sum with $g_l(d)\overline{g_l(d')}$. Up to a constant factor $g_l$ is the regular solution of the radial equation
+\begin{equation}\label{ode}
+-u''+\frac{l(l+1)}{\sinh^2d}u=p^2u,\qquad u=f\sinh d ,
+\end{equation}
+which is real, and near $d=0$ it is $(1+ip)(2+ip)\cdots(l+ip)$ times a positive multiple of $d^l$. So $f_l=\omega_lg_l$ is real and positive near $0$ for a constant $\omega_l$ of modulus $1$.
+
+(i) Let $C=\coth d$ and $u_l=f_l\sinh d$. The operators $(l+1)C\mp\frac{d}{dd}$ factorize \eqref{ode}: if $u$ solves it for $l$, then $(l+1)Cu-u'$ solves it for $l+1$, and $((l+1)C+\frac d{dd})((l+1)C-\frac d{dd})u=s_{l+1}^2u$. Comparing the leading coefficients at $d=0$, which are $\prod_{k\le l}s_k/(2l+1)!!$, we get
+\begin{equation}\label{lad}
+s_{l+1}u_{l+1}=(l+1)Cu_l-u_l',\qquad s_lu_{l-1}=lCu_l+u_l' ,
+\end{equation}
+and the sum of the two is the recurrence. The last claim of (i) is $K_p(x,x)=1$.
+
+(ii) From \eqref{lad} for $l$ and $l-1$ one checks, using $C'=1-C^2=-1/\sinh^2d$, that
+\[(2l+1)f_l^2-(2l-1)f_{l-1}^2=\frac d{dd}\Bigl[-C\,(u_l^2+u_{l-1}^2)+\frac{2l}{s_l}u_lu_{l-1}\Bigr]\qquad(l\ge1).\]
+The bracket is $0$ at $d=0$. For $d\to\infty$ we have $C\to1$, and by \eqref{lad} the limit of $p^2u_l^2+u_l'^2$ does not depend on $l$; it is $1$ for $l=0$. Inserting $s_lu_{l-1}=lu_l+u_l'$ in the bracket gives the limit $-(p^2u_l^2+u_l'^2)/s_l^2=-1/s_l^2$. So $(2l+1)I_l-(2l-1)I_{l-1}=-1/(l^2+p^2)$. Finally $I_0=\int_0^\infty\frac{\sin^2pd}{p^2\sinh^2d}\dd d=\frac{\pi p\coth\pi p-1}{2p^2}=S_0^p$. The case $p=0$ follows by dominated convergence, since $|f_l^p|\le\frac12\int(\cosh d-t\sinh d)^{-1}dt$ for all $p$.
+
+(iii) For $z=x+iy$ we have $\cosh z-t\sinh z=\cos y\,(\cosh x-t\sinh x)+i\sin y\,(\sinh x-t\cosh x)$, and $|\sinh x-t\cosh x|\le\cosh x-t\sinh x$ for $|t|\le1$. So the modulus is at least $\cos y\,(\cosh x-t\sinh x)$ and the argument is at most $|y|$ in absolute value. Use $\frac12\int_{-1}^1(\cosh x-t\sinh x)^{-1}dt=x/\sinh x$ and $|P_l|\le1$.
+
+(iv) By \eqref{ode}, $(\sinh^2d\,f_l')'=(l(l+1)-(1+p^2)\sinh^2d)f_l$. So $f_l'>0$ as long as $f_l>0$ and the bracket is nonnegative.
+\end{proof}
+
+\section{Proof of Theorem \ref{A}}
+Let $p_{34}=p_{35}=p_{45}=0$, $a=4$, $b=1$. By Lemma~\ref{coll} we need the sign of $\Gamma(x_1,x_1)$. Expand the three kernels $K_0$ around $x_1$ by Lemma~\ref{rad}. The angular integral of $P_l(e_3\cdot e_4)P_{l'}(e_4\cdot e_5)P_{l''}(e_5\cdot e_3)$ is $(4\pi)^3(2l+1)^{-2}$ if $l=l'=l''$ and $0$ otherwise. With $\sinh^2d\,K_aK_b=\sin(ad)\sin(bd)/(ab)$ we get
+\[\Gamma(x_1,x_1)=\frac{(4\pi)^3}{(2ab)^3}\,U(a,b),\qquad U(a,b)=\sum_{l\ge0}(2l+1)\bigl[A_l(a-b)-A_l(a+b)\bigr]^3,\]
+\[A_l(q)=\int_0^\infty\cos(qd)f_l^0(d)^2\dd d .\]
+Everything converges absolutely by Lemma~\ref{rad}(ii). Since $1/(z-t)=\sum(2l+1)Q_l(z)P_l(t)$, we have $f_l^0(d)=Q_l(\coth d)/\sinh d$.
+
+\begin{lemma}\label{res}
+For $q>0$, with $w(x)=\bigl(\frac{1+x}{1-x}\bigr)^{iq/2}$ and $R_l=\int_{-1}^1P_l^2w\dd x\big/\int_{-1}^1w\dd x$,
+\[A_l(q)=\frac{\pi^2}{4\sinh^2(\pi q/2)}\Bigl[\pi q\coth\frac{\pi q}2\,R_l-\frac2{2l+1}\Bigr].\]
+\end{lemma}
+\begin{proof}
+$Q_l(\coth d)=d\,P_l(\coth d)-W(\coth d)$ with a polynomial $W$. So $(f_l^0)^2$ is even and meromorphic in $d$ with poles only at $i\pi n$, $n\ne0$. On the lines $\operatorname{Im}d=(N+\frac12)\pi$ it is at most $C(1+|d|)^2/\cosh^2\operatorname{Re}d$, and at the vertical ends at most $C|d|^2e^{-2|\operatorname{Re}d|}$. So $A_l(q)=\pi i\sum_{n\ge1}\Res_{d=i\pi n}e^{iqd}(f_l^0)^2$. At $d=i\pi n+y$ we have $Q_l(\coth d)=i\pi nP_l(\coth y)+Q_l(\coth y)$, and $P_l(z)Q_l(z)=\frac1{(2l+1)z}+O(z^{-3})$. So the residue is $e^{-\pi nq}\bigl[-\pi^2n^2\rho_l+\frac{2\pi in}{2l+1}\bigr]$ with $\rho_l=\Res_{y=0}e^{iqy}P_l(\coth y)^2/\sinh^2y$. With $z=\coth y$,
+\[\rho_l=\frac1{2\pi i}\oint P_l(z)^2\Bigl(\frac{z+1}{z-1}\Bigr)^{iq/2}dz=\frac i\pi\sinh\frac{\pi q}2\int_{-1}^1P_l^2w\dd x=iq\,R_l ,\]
+where the large circle is shrunk to the cut $[-1,1]$ and $\int w\dd x=\pi q/\sinh\frac{\pi q}2$ is used. Now sum over $n$ with $\sum ne^{-nu}=\frac1{4\sinh^2(u/2)}$ and $\sum n^2e^{-nu}=\frac{\cosh(u/2)}{4\sinh^3(u/2)}$, $u=\pi q$.
+\end{proof}
+For rational $q$ the numbers $R_l$ are rational. The moments $M_k=\int x^kw\dd x$ satisfy $(k+2)M_{k+1}=kM_{k-1}+iqM_k$, by integrating the derivative of $(1-x^2)x^kw$. For $q=3$: $R_0=1$, $R_1=-\frac76$, $R_2=\frac{19}{32}$, $R_3=\frac{149}{448}$. The terms $l=0,\dots,3$ of $U(4,1)$ are $2.049$, $-23.37$, $3.046$, $0.994$ in units of $10^{-7}$. Program \texttt{collapse\_exact.py} computes the $R_l$ as fractions and the rest in ball arithmetic:
+\[\sum_{l\le40}(2l+1)\bigl[A_l(3)-A_l(5)\bigr]^3\in-1.73129874\cdot10^{-6}\pm10^{-14}.\]
+By Lemma~\ref{rad}(ii), $|A_l(3)-A_l(5)|\le2I_l^0<\frac2{l(2l+1)}$, so the terms with $l>40$ add at most $\sum_{l>40}\frac8{l^3(2l+1)^2}<\frac1{2\cdot40^4}<1.96\cdot10^{-7}$. Hence $U(4,1)<-1.5\cdot10^{-6}<0$. Program \texttt{collapse\_quadrature.py} obtains the same sum without Lemma~\ref{res}, by the trapezoid rule in ball arithmetic with the error bound from Lemma~\ref{rad}(iii). So $\int_0^\infty p^2T\sq p410dp<0$ and $T\sq p410<0$ for some $p>0$. $T$ is continuous, so $T<0$ in a neighbourhood in $[0,\infty)^{10}$, which contains a non-empty open set of positive labels. \qed
+
+\section{Bounds that are uniform in large labels}\label{unif}
+Fix $c>0$ and $f_l=f_l^c$. For a bounded function $v$ on $\HH$ with compact support let $E_v:\ell^2\to L^2(\HH)$ be
+\[(E_v\xi)(x)=\sqrt{4\pi}\,v(x)\sum_{l,m}f_l(d)Y_{lm}(e)\,\xi_{lm},\]
+with polar coordinates $(d,e)$ of $x$ around some centre and real orthonormal spherical harmonics. By Lemma~\ref{rad}, $E_vE_v^*$ has the kernel $v(x)K_c(x,y)v(y)$, which does not depend on the centre; its trace is $\int v^2$. And $E_u^*E_v=M(uv)$, where
+\[M(W)_{lm,l'm'}=4\pi\int_\HH W\,f_l\,f_{l'}\,Y_{lm}Y_{l'm'}\dd x .\]
+Hence, with $\nn\cdot n$ the Schatten norms,
+\begin{equation}\label{tr}
+\Tr M(W)^3=\iiint W(x)W(y)W(z)\,K_c(x,y)K_c(y,z)K_c(z,x),\qquad \nn{M(uv)}3\le\nn{E_u}6\nn{E_v}6 .
+\end{equation}
+If $|v|\le\kappa/\sinh d$, where $d$ is the distance from \emph{any} chosen point, take this point as the centre. Then $0\le M(v^2)\le\kappa^2M(\sinh^{-2}d)$, the last matrix is diagonal with entries $4\pi I_l^c$, and the trace of the cube is monotone on positive operators. So
+\begin{equation}\label{six}
+\nn{E_v}6^6=\Tr M(v^2)^3\le\kappa^6(4\pi)^3N_c,\qquad N_c=\sum_{l\ge0}(2l+1)(I_l^c)^3=\sum_{l\ge0}\frac{(S_l^c)^3}{(2l+1)^2}<\infty .
+\end{equation}
+
+\begin{lemma}\label{G}
+Let $a,b,c>0$, $W_r=K_a(x_1,\cdot)K_b(x_2,\cdot)$ with $r=d(x_1,x_2)$, and let $G(r)$ be the integral over $x_3,x_4,x_5$ of all factors of \eqref{T} for $\sq pabc$ except $K_p(x_1,x_2)$. Then $M(r):=M(W_r)$ is in the Schatten class $3$, $G(r)=\Tr M(r)^3$, and
+\begin{itemize}
+\item[(i)] $\nn{M(r)}3\le\frac{4\pi}{ab}N_c^{1/3}$, so $|G(r)|\le(4\pi)^3N_c/(ab)^3$ for all $r\ge0$. The integral of the absolute values of the integrand of $G(r)$ is at most $(4\pi)^3N_0/(ab)^3$.
+\item[(ii)] $\nn{M(r)}2^2\le\frac{\pi^3}{2c^2}\int W_r^2dx\le\frac{\pi^3}{2c^2}\,\frac{Q(r)}{(ab)^2}$ with
+\[Q(r)=\frac{8\pi}{\sinh r}\int_{\tanh(r/2)}^1\frac{\operatorname{artanh}s}s\dd s\le\frac{8\pi(r+1)e^{-r}}{\sinh r\,\tanh(r/2)} .\]
+\item[(iii)] $\int_0^\infty\sinh r\,|G(r)|\dd r\le C(c)/(ab)^3$ with a constant that does not depend on $a$ and $b$.
+\item[(iv)] $(2\pi^2)^4\,p\,T\sq pabc=4\pi\int_0^\infty\sinh r\,\sin(pr)\,G(r)\dd r$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) $|K_a(x_1,\cdot)|\le\min(1,\frac1{a\sinh d(x_1,\cdot)})$, and the same for $b$ and $x_2$. For the functions cut off outside a large ball use \eqref{tr} and \eqref{six} with the centre $x_1$ for one factor and $x_2$ for the other. The cut-off is removed by the same bounds, since $4\pi\int_{d>n}f_l^2\dd d\to0$. For the absolute values use $|K_c|\le K_0$ and the same argument with $c=0$.
+
+(ii) $\nn{M(W)}2^2=\iint W(x)W(y)K_c(x,y)^2$. The operator with the kernel $K_c^2\ge0$ has norm at most $\int K_c(x,y)^2K_0(x,y)\dd y$, by Schur's test with the positive function $K_0(x_0,\cdot)$, which is an eigenfunction of all invariant operators. This number is $\frac{4\pi}{c^2}\int_0^\infty\frac{r\sin^2cr}{\sinh r}\dd r=\frac{\pi^3}{2c^2}\tanh^2(\pi c)$. In bipolar coordinates $d=d(x_1,x)$, $d'=d(x_2,x)$ the volume is $dx=\frac{2\pi}{\sinh r}\sinh d\,\sinh d'\,dd\,dd'$. With $u=d+d'>r>|v|$, $v=d-d'$,
+\begin{align*}
+\int\frac{dx}{\sinh^2d\,\sinh^2d'}&=\frac{2\pi}{\sinh r}\int_r^\infty\!\!\int_{-r}^r\frac{dv\,du}{\cosh u-\cosh v}\\
+&=\frac{2\pi}{\sinh r}\int_r^\infty\frac4{\sinh u}\operatorname{artanh}\frac{\tanh(r/2)}{\tanh(u/2)}\dd u=Q(r).
+\end{align*}
+The bound for $Q$ follows from $\int_{\tanh(r/2)}^1\operatorname{artanh}s\dd s\le\int_r^\infty xe^{-x}dx$.
+
+(iii) $|G|\le\nn M3^3\le\nn M2^3$ is of the order $(re^{-2r})^{3/2}$ for large $r$; for $r\le1$ use (i). (iv) Integrate \eqref{T} over $x_2$ in polar coordinates around $x_1$; the integral converges absolutely by (iii).
+\end{proof}
+
+\section{Proof of Theorem \ref{B}(b)}\label{sB}
+Put $c=\frac52$, $\delta=\frac{24}5$, $a=b+\delta$, and write $k=K_c(x_3,x_4)K_c(x_4,x_5)K_c(x_3,x_5)$. Let $w$ be smooth with compact support in $(0,3)$ and $0\le w\le1$. Put $\hat w(q)=\int_0^\infty s^2w(s)\frac{\sin sq}{sq}\dd s$. Then $y\mapsto\hat w(|y|)$ is a Schwartz function on $\R^3$ with $\int_{\R^3}\hat w(|y|)e^{iy\cdot v}dy=2\pi^2w(|v|)$. By Lemma~\ref{G}(iv), with $x_2=\exp_{x_1}(y/b)$, that is $r=|y|/b$,
+\[X_b:=(ab)^3(2\pi^2)^4\int_0^\infty p^2\,w(p/b)\,T\sq pabc\dd p=\int_{\R^3}\hat w(|y|)\,\frac{\sinh r}r\,(ab)^3G(r)\dd y .\]
+We compute the limit for $b\to\infty$ and show that it is negative for a suitable $w$.
+
+\emph{Step 1: domination in $y$.} For $|y|\le b$ we have $r\le1$ and $|(ab)^3G|\le(4\pi)^3N_c$ by Lemma~\ref{G}(i), so the integrand is at most a constant times $|\hat w(|y|)|$. The part $|y|>b$ is at most $4\pi b^3\sup_{r>1}\bigl(r|\hat w(br)|\bigr)\,(ab)^3\!\int_0^\infty\sinh r|G|\dd r$. It tends to $0$ by Lemma~\ref{G}(iii), since $\hat w$ decreases faster than any power.
+
+\emph{Step 2: fixed $y$.} Let $d_j=d(x_1,x_j)$, $d_j'=d(x_2,x_j)$ and let $n_j$ be the direction of $x_j$ at $x_1$. Then
+\[(ab)^3G(r)=\int\prod_{j=3}^5\frac{\sin(ad_j)\sin(bd_j')}{\sinh d_j\,\sinh d_j'}\;k\;dx_3dx_4dx_5 .\]
+Put $\theta_j=b(d_j-d_j')$. Almost everywhere $\theta_j\to y\cdot n_j$, and
+\begin{equation}\label{prod}
+\sin(ad_j)\sin(bd_j')=\tfrac12\bigl[\cos(\delta d_j+\theta_j)-\cos((2b+\delta)d_j-\theta_j)\bigr].
+\end{equation}
+Let $h_b=\prod_je^{\pm i\theta_j}(\sinh d_j\sinh d_j')^{-1}\,k$, for any choice of signs. It converges almost everywhere to $h=\prod_je^{\pm iy\cdot n_j}\sinh^{-2}d_j\,k$. By the arithmetic--geometric mean inequality
+\[|h_b|\le F_b:=\tfrac12\Bigl(\prod_j\sinh^{-2}d_j+\prod_j\sinh^{-2}d_j'\Bigr)|k| .\]
+The term with the $d_j$ is integrable by \eqref{six} with $c=0$. The term with the $d_j'$ is its image under an isometry that tends to the identity, because $|k|$ is invariant. So $F_b$ converges in $L^1$, and $h_b\to h$ in $L^1$ by the generalized dominated convergence theorem. Now expand the product of \eqref{prod} over $j$. A term that contains a second cosine for the indices $j$ in a non-empty set $J$ is a sum of integrals $\int\exp\bigl(i(2b+\delta)\sum_{j\in J}\pm d_j+i\delta\sum_{j\notin J}\pm d_j\bigr)h_b$. Replace $h_b$ by $h$; the error tends to $0$. Then the integral tends to $0$ by the Riemann--Lebesgue lemma in one of the variables $d_j$, $j\in J$. Only the term with three cosines of the other kind is left:
+\[(ab)^3G(r)\to\frac18\int\prod_{j=3}^5\frac{\cos(\delta d_j+y\cdot n_j)}{\sinh^2d_j}\;k\;dx_3dx_4dx_5 .\]
+
+\emph{Step 3: integration over $y$.} Write the cosines as exponentials and use Fubini:
+\[\lim_{b\to\infty}X_b=\frac{2\pi^2}{64}\sum_{\eps\in\{\pm1\}^3}\int w\bigl(|\eps_3n_3+\eps_4n_4+\eps_5n_5|\bigr)\,e^{i\delta\sum_j\eps_jd_j}\prod_j\sinh^{-2}d_j\;k\;dx_3dx_4dx_5 .\]
+The length in the argument of $w$ lies in $(0,3)$ except on a null set. Let $w$ increase to $1$ on $(0,3)$. By dominated convergence the right side tends to
+\[\frac{2\pi^2}8\int\prod_j\frac{\cos\delta d_j}{\sinh^2d_j}\,k\,dx_3dx_4dx_5=\frac{\pi^2}4(4\pi)^3\,V,\]
+\[V=\sum_{l\ge0}(2l+1)B_l^3,\qquad B_l=\int_0^\infty\cos(\delta d)f_l^c(d)^2\dd d ,\]
+by the same angular integration as in the proof of Theorem~\ref{A}. If $V<0$, then for some $w$ the limit of $X_b$ is negative. So there is $b_0$ such that for all $b\ge b_0$ the integral of $p^2w(p/b)T$ over $(0,3b)$ is negative, and $T<0$ for some $p\in(0,3b)$. The inequalities are strict there, because $\delta<2c$.
+
+\emph{Step 4: the sign of $V$.} $|B_l|\le I_l^c<\frac1{l(2l+1)}$, so the terms $l>L$ add at most $\sum_{l>L}\frac1{l^3(2l+1)^2}<\frac1{16L^4}$. Two programs certify (they write $U(c,\delta)$ for $V$)
+\[V=-3.1076\cdot10^{-5}\quad(\text{error}<2.5\cdot10^{-8}).\]
+\texttt{limit\_sum\_exact.py} ($L=40$) writes $f_l^c\sinh d$ as a polynomial in $\coth d$ times $\sin cd$ plus another one times $\cos cd$, and uses
+\[\int_{\R+i0}\frac{\coth^kd\;e^{ixd}}{\sinh^2d}\dd d=\frac{2\pi i}{e^{\pi x}-1}\,\Res_{d=0}\frac{\coth^kd\;e^{ixd}}{\sinh^2d}\qquad(x\ne0)\]
+with rational residues. \texttt{limit\_sum\_quadrature.py} ($L=24$, tail $1.9\cdot10^{-7}$) uses the trapezoid rule in ball arithmetic with the error bound from Lemma~\ref{rad}(iii). Both take $f_l^c$ from the recurrence in Lemma~\ref{rad}(i); the integrations are independent. Controls: for $(c,\delta)=(2,\frac{37}{10})$ and $(\frac52,1)$ both programs certify $V>0$. \qed
+
+\begin{remark}
+In a flat picture the limit describes a tetrahedron with base edges $c$ and the other three edges $\delta$. It exists in Euclidean space for $\delta<\sqrt3\,c$. For $\sqrt3\,c<\delta<2c$ its faces still satisfy the triangle inequalities, but it exists only in Minkowski space. Our values of $(c,\delta)$ lie in the second range. This is a heuristic picture. It does not fix the sign, as the control $(2,\frac{37}{10})$ shows.
+\end{remark}
+
+\section{Proof of Theorem \ref{B}(a)}\label{sA}
+Let $E(p)=e^{-(p-p_0)^2/2s^2}-e^{-(p+p_0)^2/2s^2}$, which is positive for $p>0$. By Lemma~\ref{G}(iv)
+\[\int_0^\infty E(p)\,p\,(2\pi^2)^4T\sq pabc\dd p=4\pi\sqrt{2\pi}\,s\,S,\qquad S=\int_0^\infty\sinh r\,e^{-s^2r^2/2}\sin(p_0r)\,G(r)\dd r .\]
+Let $J\ge\int_0^\infty\sinh r|G|\dd r$. If $T\ge0$ for all $p\in(0,3b)$, then the left side is at least $-4\pi J\int_{3b}^\infty E\dd p$, so
+\[S\ge-J\,\Phi\Bigl(\frac{3b-p_0}s\Bigr),\qquad\Phi(n)=\frac1{\sqrt{2\pi}}\int_n^\infty e^{-t^2/2}\dd t .\]
+\emph{Program} \texttt{certify\_window.py} \emph{certifies the opposite,} $S+J\Phi<0$. It takes $J$ from Lemma~\ref{G}(i),(ii). With the centre $x_1$ and $K_b(x_2,x)=\sum_q(2q+1)f_q^b(r)f_q^b(d)P_q(\cos)$,
+\[M(r)_{lm,l'm}=4\pi\sum_q(2q+1)f_q^b(r)\int_0^\infty\sinh d\,\frac{\sin ad}a\,f_q^bf_l^cf_{l'}^c\dd d\int_{S^2}P_qY_{lm}Y_{l'm} .\]
+The program computes $\Tr M(r)^3$ for $q\le\La$ and $l\le L=L'+\La$ on a grid in $r$, with every number a ball that contains the true value, and adds the following error bounds. Let $M_\La$ be $M(r)$ with the terms $q\le\La$ only.
+\begin{itemize}
+\item[(E1)] \emph{Cut $r\le R$.} Lemma~\ref{G}(i) times $\int_R^\infty\sinh r\,e^{-s^2r^2/2}\dd r$. The same bound, with the norm of the truncated matrix, is added for the truncated integrand and for the omitted nodes of the trapezoid rule.
+\item[(E2)] \emph{Cut $q\le\La$.} By orthogonality in $q$ and Lemmas \ref{G}(ii), \ref{rad}(ii),
+\[\nn{M-M_\La}2^2\le\frac{\pi^3}{2c^2}\,\frac{4\pi}{a^2}\,\sum_{q>\La}S_q^b\,f_q^b(r)^2 .\]
+Here $S_q^b\le\frac1b\arctan\frac b{\La+1}$, and $\sum_{q>\La}(2q+1)f_q^b(r)^2=1-\sum_{q\le\La}(2q+1)f_q^b(r)^2$. By Lemma~\ref{rad}(iv) this increases with $r$ while $(1+b^2)\sinh^2r<(\La+1)(\La+2)$; otherwise the bound $1$ is used. And $|\Tr M^3-\Tr M_\La^3|\le3m^2\nn{M-M_\La}3$, $m$ the larger of the two norms.
+\item[(E3)] \emph{Cut $l\le L$.} $M_\La$ couples $l$ and $l'$ only for $|l-l'|\le\La$. A product of three matrix elements in the trace that contains an index above $L=L'+\La$ has all its indices above $L'$. So the error is at most $2\nn{PM_\La P}3^3$, $P$ the projection to $l>L'$, and $\nn{PM_\La P}3\le\nn{PMP}3+\nn{M-M_\La}3$. For $\nn{PMP}3$ split $W_r$ at $d=d_0>r$. For $d\ge d_0$ we have $|W_r|\le\kappa/(ab\sinh^2d)$ with $\kappa=\sinh d_0/\sinh(d_0-r)$, which gives $\frac{4\pi\kappa}{ab}\bigl(\sum_{l>L'}(2l+1)(I_l^c)^3\bigr)^{1/3}$ with a sum below $\frac1{16L'^4}$. For $d<d_0$ we have $|W_r|\le\frac1{a\sinh d}$, and the trace norm is at most
+\[\int_{d<d_0}|W_r|\sum_{l>L'}(2l+1)f_l^c(d)^2\dd x\le\frac{4\pi(\cosh d_0-1)}a\,\sum_{l>L'}(2l+1)f_l^c(d_0)^2 ,\]
+by Lemma~\ref{rad}(iv), if $(1+c^2)\sinh^2d_0<(L'+1)(L'+2)$.
+\item[(E4)] \emph{Trapezoid rule in $r$.} The truncated integrand is even and analytic for $|\operatorname{Im}r|<\frac\pi2$, and Lemma~\ref{rad}(iii) gives a bound on $|\operatorname{Im}r|=1$. For an even integrand $F$ and step $h$ the error on $(0,\infty)$ is at most $\bigl(e^{2\pi y/h}-1\bigr)^{-1}\int_\R|F(x+iy)|\dd x$.
+\item[(E5)] \emph{Trapezoid rule in $d$.} The same with $|\operatorname{Im}d|=\frac65$ and $\int_\R\cosh x\,(x/\sinh x)^3dx=\frac{\pi^2}2$; and an explicit bound for $d>26$.
+\end{itemize}
+The angular integrals are Gauss--Legendre sums that are exact for these degrees; the nodes and weights are balls. The results of the public run, in units of $(4\pi)^3/((ab)^3b^2)$:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrlll@{}}\toprule
+labels & $p_0$ & $s$ & $\La$ & $L'$ & $S$ & errors & $J\Phi$\\\midrule
+$\sq p{119/5}{20}2$ & 34 & 9/2 & 40 & 60 & $-1.7956\cdot10^{-5}$ & $8.1\cdot10^{-7}$ & $7.8\cdot10^{-7}$\\
+$\sq p{124/5}{20}{5/2}$ & 30 & 5 & 38 & 60 & $-7.989\cdot10^{-6}$ & $4.3\cdot10^{-7}$ & $1.2\cdot10^{-7}$\\
+$\sq p{169/5}{30}2$ & 50 & 7 & 31 & 40 & $-1.8372\cdot10^{-5}$ & $3.0\cdot10^{-6}$ & $2.6\cdot10^{-6}$\\\midrule
+control $\sq p{22}{20}2$ & 34 & 9/2 & 40 & 60 & $+4.0040\cdot10^{-3}$ & $8.1\cdot10^{-7}$ & $7.8\cdot10^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+In the three upper rows $S+\text{errors}+J\Phi<0$. This proves Theorem~\ref{B}(a). In the control the average is certified positive. A second control repeats the uppermost row with $\La=12$, $L'=14$: the value of $S$ is almost the same, but the error bounds are of order $1$, and the program must refuse a certificate, and does. The floating point program \texttt{float\_check.py}, which uses a grid in the angle in place of the expansion in $q$ and a movable centre, gives $S=-1.79563\cdot10^{-5}$, $-7.9892\cdot10^{-6}$, $-1.83721\cdot10^{-5}$ and $+4.00399\cdot10^{-3}$. There is one rigorous program for part (a), and two for part (b). \qed
+
+\section{Proof of Theorem \ref{C}}\label{sC}
+\begin{lemma}\label{pos}
+For any four labels $p_1,\dots,p_4>0$ at one node there are positive values of the other six labels with $T>0$.
+\end{lemma}
+\begin{proof}
+Let the node be $1$. Suppose that $T\le0$ for all positive values of the other six labels, hence by continuity for all nonnegative ones. Put $p_{24}=p_{25}=p_{35}=0$, multiply by $\frac1{2\pi^2}q^2e^{-t(1+q^2)}$ for $q=p_{23},p_{34},p_{45}$ and integrate. This replaces three kernels by heat kernels $H_t$. For $t\to0$ we get $\theta_4\le0$, where $\theta_4=\int_\HH\prod_{j=1}^4K_{p_j}(x_1,x)\dd x$. The limit is dominated: $\prod_j|K_{p_j}(x_1,x_j)|\le Ce^{-3d(x_1,x_2)}e^{4(d(x_2,x_3)+d(x_3,x_4)+d(x_4,x_5))}$, and the last factor is integrable against the three heat kernels uniformly for $t<1$. But by the Plancherel formula and with formulas of Barrett and Crane \cite{BC}
+\[\theta_4=\frac1{2\pi^2}\int_0^\infty q^2\,\theta_3(p_1,p_2,q)\,\theta_3(p_3,p_4,q)\dd q ,\]
+\[\theta_3(a,b,c)=\int_\HH K_aK_bK_c\dd x=\frac{\pi^2}{2abc}\,\bigl[\tanh X+\tanh Y+\tanh Z-\tanh(X+Y+Z)\bigr],\]
+with $X=\frac\pi2(a+b-c)$, $Y=\frac\pi2(a-b+c)$, $Z=\frac\pi2(-a+b+c)$. The bracket is
+\[\frac{\sinh(X+Y)\sinh(X+Z)\sinh(Y+Z)}{\cosh X\cosh Y\cosh Z\cosh(X+Y+Z)}=\frac{\sinh\pi a\,\sinh\pi b\,\sinh\pi c}{\cosh X\cosh Y\cosh Z\cosh(X+Y+Z)}>0 .\]
+So $\theta_4>0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{C}]
+Let $\Sigma$ be the set of all positive labels on the triangles of $M$ that are strict at every tetrahedron. It is open and convex, and all equal labels belong to it. $T(0,\dots,0)>0$, so for equal small labels all $T_v>0$ and $A(M,p)>0$, also in a neighbourhood. For the other sign suppose that $A(M,p)\ge0$ on $\Sigma$, that is $\prod_vT_v\ge0$ on $\Sigma$.
+
+Fix a 4-simplex $s$. Let $X$ be its ten labels, $Y$ all other labels, and $P(X,Y)=\prod_{v\ne s}T_v$. The set $\Sigma_s$ of positive strict labels $X$ of $s$ is convex, and $T_s$ takes both signs on it, by Theorem~\ref{B} and by $T(0)>0$. On a segment in $\Sigma_s$ from a point with $T_s<0$ to a point with $T_s>0$ the analytic function $T_s$ has a zero $X_0$ with opposite strict signs on its two sides.
+
+\emph{The slice} $\Sigma_{X_0}=\{Y:(X_0,Y)\in\Sigma\}$ \emph{is open and not empty.} Tetrahedra of $s$ are strict since $X_0\in\Sigma_s$. If a tetrahedron of $M$ has two triangles in common with $s$, then all its vertices belong to $s$ and it is a face of $s$. So every other tetrahedron has at most one label from $X_0$. If all $Y$ are equal to one number larger than all labels in $X_0$, these tetrahedra are strict.
+
+For $Y\in\Sigma_{X_0}$ let $X\to X_0$ on the segment from both sides. From $T_s(X)P(X,Y)\ge0$ we get $P(X_0,Y)\ge0$ and $P(X_0,Y)\le0$. So the analytic function $P(X_0,\cdot)$ vanishes on a non-empty open set, hence for all positive $Y$. A product of analytic functions on a connected set vanishes identically only if one factor does. So $T_v(X_0,\cdot)\equiv0$ for some $v\ne s$. (If $s$ is the only 4-simplex, then $P=1$ and we have a contradiction already.) In a simplicial complex $v\cap s$ is a common face, at most a tetrahedron. So the labels of $v$ that belong to $X_0$ are among the four labels at one node, and $T_v(X_0,\cdot)\equiv0$ contradicts Lemma~\ref{pos}. Hence $A(M,p)<0$ at some point of $\Sigma$, and near it because $\prod_vT_v$ is continuous.
+\end{proof}
+
+\section{Programs}\label{prog}
+The programs are in the public repository
+\begin{center}\url{https://github.com/arhancanli/quantavane-negative-10j-symbols}\end{center}
+Every program ends with a line \texttt{RESULT}. The workflow in the repository runs all of them and fails if a certificate fails or if a control does not give the opposite answer.
+\begin{center}\small
+\begin{tabular}{@{}lp{6.6cm}l@{}}\toprule
+program & used for & arithmetic\\\midrule
+\texttt{collapse\_exact.py} & Theorem \ref{A}, sign of $U(4,1)$, by residues & fractions and balls\\
+\texttt{collapse\_quadrature.py} & the same, by the trapezoid rule & balls\\
+\texttt{limit\_sum\_exact.py} & Theorem \ref{B}(b), sign of $V$, by residues & fractions and balls\\
+\texttt{limit\_sum\_quadrature.py} & the same, by the trapezoid rule & balls\\
+\texttt{certify\_window.py} & Theorem \ref{B}(a) & balls\\
+\texttt{float\_check.py} & Table \ref{tab}, comparison of $S$; no theorem & floating point\\
+\texttt{symbols.py} & Table \ref{tab}, comparison with \cite{BaCh}; no theorem & floating point\\\bottomrule
+\end{tabular}
+\end{center}
+Ball arithmetic is that of the library Arb \cite{Arb}, used through python-flint. Theorem~\ref{C} uses Theorem~\ref{B} only through the existence of one negative symbol with strict labels. The two programs for $U$ take $f_l^0$ from different formulas; the programs for $V$ share the recurrence of Lemma~\ref{rad}(i). In \texttt{symbols.py} the functions $f_l$ come from a one-dimensional integral, in \texttt{float\_check.py} from the recurrence. The centre of the spherical harmonics can be moved between $x_1$ and $x_2$; the exact value does not depend on it, and the change measures the error of the cut in $l$.
+
+\section{Search for earlier work}\label{search}
+On 24 December 2026 we looked for an earlier negative value or an earlier answer. We read or searched the text of \cite{BaCh,CC,BCHT,BCE,BS,FL,Pf,Pf2,P,Ch,W,Sa,JOP}, of the 2003 thesis of D.~Oriti (gr-qc/0311066), and of arXiv:gr-qc/0508088, 0704.0278, 0908.4476, 2501.10115 and 2607.22412. We went through the titles of the works that INSPIRE lists as citing \cite{BaCh}, and of those since 2019 that cite \cite{BC,BB,CC,BCHT,BCE,BS,FL,Ch}; the titles in the arXiv listings gr-qc and math-ph from October to 24 December 2026, with a filter; and the answers of INSPIRE full text search, Semantic Scholar, DataCite, Zenodo, HAL, GitHub, MathOverflow and web search to queries on the sign of 10j symbols. None of these contains a negative value or settles the question. \emph{Not opened:} the talk of J.~D.~Christensen at the conference Loops 05 (the server did not answer) and the doctoral theses of J.~W.~Cherrington and I.~Khavkine (not found). The server hexagonmath.org was not searched as a whole; we know only the record \cite{Sa}. If you know earlier work, please tell us, and it will be credited.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. The proofs are not formalized in a proof assistant, and nobody outside the project has checked them.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BB} J.~C.~Baez, J.~W.~Barrett, Integrability for relativistic spin networks, Class.\ Quantum Grav.\ 18 (2001) 4683--4700, arXiv:gr-qc/0101107.
+\bibitem{BaCh} J.~C.~Baez, J.~D.~Christensen, Positivity of spin foam amplitudes, Class.\ Quantum Grav.\ 19 (2002) 2291--2306, arXiv:gr-qc/0110044.
+\bibitem{BCE} J.~C.~Baez, J.~D.~Christensen, G.~Egan, Asymptotics of $10j$ symbols, Class.\ Quantum Grav.\ 19 (2002) 6489, arXiv:gr-qc/0208010.
+\bibitem{BCHT} J.~C.~Baez, J.~D.~Christensen, T.~R.~Halford, D.~C.~Tsang, Spin foam models of Riemannian quantum gravity, Class.\ Quantum Grav.\ 19 (2002) 4627--4648, arXiv:gr-qc/0202017.
+\bibitem{BC} J.~W.~Barrett, L.~Crane, A Lorentzian signature model for quantum general relativity, Class.\ Quantum Grav.\ 17 (2000) 3101--3118, arXiv:gr-qc/9904025.
+\bibitem{BS} J.~W.~Barrett, C.~M.~Steele, Asymptotics of relativistic spin networks, Class.\ Quantum Grav.\ 20 (2003) 1341--1362, arXiv:gr-qc/0209023.
+\bibitem{CC} J.~W.~Cherrington, J.~D.~Christensen, Positivity in Lorentzian Barrett--Crane models of quantum gravity, Class.\ Quantum Grav.\ 23 (2006) 721--736, arXiv:gr-qc/0509080.
+\bibitem{Ch} J.~D.~Christensen, Finiteness of Lorentzian $10j$ symbols and partition functions, Class.\ Quantum Grav.\ 23 (2006) 1679--1688, arXiv:gr-qc/0512004.
+\bibitem{EPRL} J.~Engle, E.~Livine, R.~Pereira, C.~Rovelli, LQG vertex with finite Immirzi parameter, Nucl.\ Phys.\ B 799 (2008) 136--149, arXiv:0711.0146.
+\bibitem{FK} L.~Freidel, K.~Krasnov, A new spin foam model for 4d gravity, Class.\ Quantum Grav.\ 25 (2008) 125018, arXiv:0708.1595.
+\bibitem{FL} L.~Freidel, D.~Louapre, Asymptotics of $6j$ and $10j$ symbols, Class.\ Quantum Grav.\ 20 (2003) 1267--1294, arXiv:hep-th/0209134.
+\bibitem{JOP} A.~F.~Jercher, D.~Oriti, A.~G.~A.~Pithis, Complete Barrett--Crane model and its causal structure, Phys.\ Rev.\ D 106 (2022) 066019, arXiv:2206.15442.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
+\bibitem{P} A.~Perez, Spin foam models for quantum gravity, Class.\ Quantum Grav.\ 20 (2003) R43, arXiv:gr-qc/0301113.
+\bibitem{PR} A.~Perez, C.~Rovelli, Spin foam model for Lorentzian general relativity, Phys.\ Rev.\ D 63 (2001) 041501, arXiv:gr-qc/0009021.
+\bibitem{Pf} H.~Pfeiffer, Positivity of relativistic spin network evaluations, Adv.\ Theor.\ Math.\ Phys.\ 6 (2003) 827--846, arXiv:gr-qc/0211106.
+\bibitem{Pf2} H.~Pfeiffer, On the causal Barrett--Crane model: measure, coupling constant, Wick rotation, symmetries, and observables, Phys.\ Rev.\ D 67 (2003) 064022, arXiv:gr-qc/0212049.
+\bibitem{Sa} A.~Sadahiro, Global equal-weight asymptotics of normalized Lorentzian $10j$ integrals, manuscript, version 2, 7 December 2026, hexagon:2612.00603v2. (It states that no external peer review has been performed.)
+\bibitem{W} J.~L.~Willis, Recent work on computing Lorentzian spin foams, slides of a talk at Loops '07, 26 June 2007.
+\end{thebibliography}
+\end{document}
