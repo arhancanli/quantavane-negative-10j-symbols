@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-Baez and Christensen conjectured in 2001 that the Lorentzian 10j symbols, the vertex amplitudes of the Lorentzian Barrett--Crane spin foam model, are never negative for arbitrary nonnegative real labels. We show that this is false. The symbol with $p_{13}=p_{14}=p_{15}=4$, $p_{23}=p_{24}=p_{25}=1$, $p_{34}=p_{35}=p_{45}=0$ is negative for some value of the last label $p_{12}$. These labels violate the tetrahedron inequalities. Negative symbols also occur where all five tetrahedron inequalities hold strictly: for $p_{13}=p_{14}=p_{15}=\frac{119}5$, $p_{23}=p_{24}=p_{25}=20$, $p_{34}=p_{35}=p_{45}=2$ and some $p_{12}$ between $0$ and $60$, and in a family of labels that tends to infinity. As a consequence, for every finite simplicial 4-complex with at least one 4-simplex the Barrett--Crane amplitude at fixed labels takes both signs on open sets of labels. The proofs are by hand, except for the signs of explicit sums and integrals, which are certified by computer in exact and ball arithmetic. The theorem of Cherrington and Christensen, that the amplitude integrated over the labels is nonnegative for closed 4-manifolds, is not affected. The results concern this one model; nothing is claimed about the EPRL--FK model.
+Baez and Christensen conjectured in 2001 that the Lorentzian 10j symbols, the vertex amplitudes of the Lorentzian Barrett--Crane spin foam model, are never negative for arbitrary nonnegative real labels. We show that this is false. The symbol with $p_{13}=p_{14}=p_{15}=4$, $p_{23}=p_{24}=p_{25}=1$, $p_{34}=p_{35}=p_{45}=0$ is negative for some value of the last label $p_{12}$. These labels violate the tetrahedron inequalities. Negative symbols also occur where all five tetrahedron inequalities hold strictly: for $p_{13}=p_{14}=p_{15}=\frac{119}5$, $p_{23}=p_{24}=p_{25}=20$, $p_{34}=p_{35}=p_{45}=2$ and some $p_{12}$ between $0$ and $60$, and in a family of labels that tends to infinity. As a consequence, for every finite simplicial 4-complex with at least one 4-simplex the Barrett--Crane amplitude at fixed labels, with any positive face and edge amplitudes, takes both signs on open sets of labels. The proofs are by hand, except for the signs of explicit sums and integrals, which are certified by computer in exact and ball arithmetic. The theorem of Cherrington and Christensen, that the amplitude integrated over the labels is nonnegative for closed 4-manifolds, is not affected. The results concern this one model; nothing is claimed about the EPRL--FK model.
 \end{abstract}
 
 \section{The question and the results}\label{intro}
@@ -68,11 +68,11 @@ $\frac12;\ 6,5,5;\ \frac12,\frac12,\frac12;\ 5,5,6$ & strict & $+3.6\cdot10^{-8}
 all labels $1$ & strict & $+9.54\cdot10^{-3}$ & both\\
 all labels $2$ & strict & $+9.14\cdot10^{-6}$ & both\\\bottomrule
 \end{tabular}
-\caption{Numerical values in floating point, without error bounds; the last digit is uncertain. No theorem uses them. The published values \cite{BaCh} for equal labels $1$ and $2$ are $9.526(1)\cdot10^{-3}$ and $9.095(8)\cdot10^{-6}$. Ours are larger by $0.14$ and $0.5$ per cent. This is more than the quoted statistical errors, and we do not know the reason.}\label{tab}
+\caption{Numerical values in floating point, without error bounds; the last digit is uncertain. No theorem uses them. The equal labels $1$ and $2$ test the normalization. For them \cite{BaCh} gives $9.42(4)\cdot10^{-3}$ and $9.14(13)\cdot10^{-6}$ by uniform sampling (Table 1 there), and $9.526(1)\cdot10^{-3}$ and $9.095(8)\cdot10^{-6}$ by the Vegas algorithm (Table 2 there). Our values are $0.14$ and $0.5$ per cent above those of Table 2, which is more than the quoted statistical errors. The two ratios differ, so a constant factor does not explain this; we do not know the reason. No sign depends on it.}\label{tab}
 \end{table}
 
 \subsection*{Where the sign comes from}
-If $T\ge0$ for all values of $p_{12}$, then the rest of the diagram, as a function of the points $x_1$ and $x_2$, is a positive definite kernel, and its value at $x_1=x_2$ is nonnegative. At $x_1=x_2$ the diagram is a tetrahedral network, and the angular integrals leave one sum of cubes of one-dimensional integrals. For $p_{34}=p_{35}=p_{45}=c$ these are essentially the cosine transforms of the functions $f_l^c(d)^2$ of Lemma~\ref{rad}. For $l\ge1$ the function $f_l^c$ vanishes at $d=0$, so $(f_l^c)^2$ is not positive definite and its cosine transform changes sign. We choose the frequency $a-b$ where the term $l=1$ is negative and dominates. In the Riemannian model the amplitude is a weighted sum of squares and nothing of this kind can happen.
+If $T\ge0$ for all values of $p_{12}$, then the rest of the diagram, as a function of the points $x_1$ and $x_2$, is a positive definite kernel, and its value at $x_1=x_2$ is nonnegative. At $x_1=x_2$ the diagram is a tetrahedral network, and the angular integrals leave one sum of cubes of one-dimensional integrals. For $p_{34}=p_{35}=p_{45}=c$ these are essentially the cosine transforms of the functions $f_l^c(d)^2$ of Lemma~\ref{rad}. For $l\ge1$ the function $f_l^c$ vanishes at $d=0$, so $(f_l^c)^2$ is not positive definite and its cosine transform changes sign. We choose the frequency $a-b$ where the term $l=1$ is negative and dominates. In the Riemannian model the vertex amplitude is a weighted sum of squares up to a sign, and the signs cancel in closed spin foams \cite{BaCh}. So nothing of this kind can happen there.
 
 This average runs over all $p_{12}$, also over those that violate $p_{12}<3b$. For Theorem \ref{B} we take $a=b+\delta$ with $\delta$ fixed and $b$ large. Then $x_2$ stays at distance of order $1/b$ from $x_1$, and in the limit $p_{12}/b$ is the length of a vector $\pm n_3\pm n_4\pm n_5$, where $n_j$ is the unit vector from $x_1$ to $x_j$. This length is at most $3$. So the average over $(0,3b)$ has the same limit as the average over all $p_{12}$.
 
@@ -80,7 +80,7 @@ This average runs over all $p_{12}$, also over those that violate $p_{12}<3b$. F
 \emph{In plain words.} A spin foam model of this type attaches a number to every way of labelling a triangulation. If these numbers are never negative, they can be read as weights, and statistical methods such as the Metropolis algorithm can sample the labels. For the Riemannian Barrett--Crane model this is a theorem, and it was used in simulations \cite{BCHT}. For the Lorentzian model it was a conjecture. It is false: some labels have a negative weight.
 \begin{itemize}
 \item A method that samples the labels of the Lorentzian model has to keep track of signs. The formulation of Cherrington and Christensen in dual variables has a nonnegative integrand \cite{CC} and is not affected.
-\item The negative values in Table~\ref{tab} are small numbers, but so are the positive values at labels of similar size. We have not measured how much the negative region weighs in the sum over labels. We know of no published simulation that samples the labels of the Lorentzian model, and the effect of the negative values on published computations is unknown to us.
+\item The negative values in Table~\ref{tab} are small numbers, but so are the positive values at labels of similar size. We have not measured how much the negative region weighs in the sum over labels. The effect of the negative values on published computations is unknown to us.
 \item The Barrett--Crane model is not the model that is favoured today; that is the EPRL--FK model \cite{EPRL,FK}. We say nothing about it.
 \item Nothing about gravity follows directly. The results neither support nor exclude the Barrett--Crane model.
 \end{itemize}
@@ -132,7 +132,7 @@ Let $(d,e)$ and $(d',e')$ be polar coordinates of $x$ and $y$ around a point of 
 \[K_p(x,y)=\sum_{l\ge0}(2l+1)f_l(d)f_l(d')P_l(e\cdot e'),\qquad f_l(d)=\frac{\omega_l}2\int_{-1}^1\frac{P_l(t)\dd t}{(\cosh d-t\sinh d)^{1+ip}},\quad|\omega_l|=1 .\]
 Put $s_l=\sqrt{l^2+p^2}$. Then:
 \begin{itemize}
-\item[(i)] $f_0=\sin(pd)/(p\sinh d)$ and $s_{l+1}f_{l+1}=(2l+1)\coth d\,f_l-s_lf_{l-1}$; moreover $\sum_l(2l+1)f_l(d)^2=1$.
+\item[(i)] $f_0=\sin(pd)/(p\sinh d)$, $s_1f_1=\coth d\,f_0-\cos(pd)/\sinh d$, and $s_{l+1}f_{l+1}=(2l+1)\coth d\,f_l-s_lf_{l-1}$ for $l\ge1$; moreover $\sum_l(2l+1)f_l(d)^2=1$.
 \item[(ii)] $I_l^p:=\int_0^\infty f_l(d)^2\dd d=\dfrac{S_l^p}{2l+1}$ with $S_l^p=\sum_{k>l}\dfrac1{k^2+p^2}$, and $S_l^p\le S_l^0<\dfrac1l$ for $l\ge1$.
 \item[(iii)] $|f_l(x+iy)|\le\dfrac{e^{p|y|}}{\cos y}\,\dfrac x{\sinh x}$ for real $x$ and $|y|<\frac\pi2$.
 \item[(iv)] $f_l$ is increasing on $\{d>0:(1+p^2)\sinh^2d\le l(l+1)\}$.
@@ -149,7 +149,7 @@ which is real, and near $d=0$ it is $(1+ip)(2+ip)\cdots(l+ip)$ times a positive 
 \begin{equation}\label{lad}
 s_{l+1}u_{l+1}=(l+1)Cu_l-u_l',\qquad s_lu_{l-1}=lCu_l+u_l' ,
 \end{equation}
-and the sum of the two is the recurrence. The last claim of (i) is $K_p(x,x)=1$.
+the first for $l\ge0$, the second for $l\ge1$. The first for $l=0$ gives $f_1$, and the sum of the two is the recurrence. The last claim of (i) is $K_p(x,x)=1$.
 
 (ii) From \eqref{lad} for $l$ and $l-1$ one checks, using $C'=1-C^2=-1/\sinh^2d$, that
 \[(2l+1)f_l^2-(2l-1)f_{l-1}^2=\frac d{dd}\Bigl[-C\,(u_l^2+u_{l-1}^2)+\frac{2l}{s_l}u_lu_{l-1}\Bigr]\qquad(l\ge1).\]
@@ -241,14 +241,14 @@ The length in the argument of $w$ lies in $(0,3)$ except on a null set. Let $w$ 
 \[V=\sum_{l\ge0}(2l+1)B_l^3,\qquad B_l=\int_0^\infty\cos(\delta d)f_l^c(d)^2\dd d ,\]
 by the same angular integration as in the proof of Theorem~\ref{A}. If $V<0$, then for some $w$ the limit of $X_b$ is negative. So there is $b_0$ such that for all $b\ge b_0$ the integral of $p^2w(p/b)T$ over $(0,3b)$ is negative, and $T<0$ for some $p\in(0,3b)$. The inequalities are strict there, because $\delta<2c$.
 
-\emph{Step 4: the sign of $V$.} $|B_l|\le I_l^c<\frac1{l(2l+1)}$, so the terms $l>L$ add at most $\sum_{l>L}\frac1{l^3(2l+1)^2}<\frac1{16L^4}$. Two programs certify (they write $U(c,\delta)$ for $V$)
+\emph{Step 4: the sign of $V$.} $|B_l|\le I_l^c<\frac1{l(2l+1)}$, so the terms $l>L$ add at most $\sum_{l>L}\frac1{l^3(2l+1)^2}<\frac1{16L^4}$. Two programs certify $V<0$ (they write $U(c,\delta)$ for $V$). The first one gives
 \[V=-3.1076\cdot10^{-5}\quad(\text{error}<2.5\cdot10^{-8}).\]
 \texttt{limit\_sum\_exact.py} ($L=40$) writes $f_l^c\sinh d$ as a polynomial in $\coth d$ times $\sin cd$ plus another one times $\cos cd$, and uses
 \[\int_{\R+i0}\frac{\coth^kd\;e^{ixd}}{\sinh^2d}\dd d=\frac{2\pi i}{e^{\pi x}-1}\,\Res_{d=0}\frac{\coth^kd\;e^{ixd}}{\sinh^2d}\qquad(x\ne0)\]
 with rational residues. \texttt{limit\_sum\_quadrature.py} ($L=24$, tail $1.9\cdot10^{-7}$) uses the trapezoid rule in ball arithmetic with the error bound from Lemma~\ref{rad}(iii). Both take $f_l^c$ from the recurrence in Lemma~\ref{rad}(i); the integrations are independent. Controls: for $(c,\delta)=(2,\frac{37}{10})$ and $(\frac52,1)$ both programs certify $V>0$. \qed
 
 \begin{remark}
-In a flat picture the limit describes a tetrahedron with base edges $c$ and the other three edges $\delta$. It exists in Euclidean space for $\delta<\sqrt3\,c$. For $\sqrt3\,c<\delta<2c$ its faces still satisfy the triangle inequalities, but it exists only in Minkowski space. Our values of $(c,\delta)$ lie in the second range. This is a heuristic picture. It does not fix the sign, as the control $(2,\frac{37}{10})$ shows.
+In a flat picture the limit describes a tetrahedron with base edges $\delta$ and the other three edges $c$. It exists in Euclidean space for $\delta<\sqrt3\,c$. For $\sqrt3\,c<\delta<2c$ its faces still satisfy the triangle inequalities, but it exists only in Minkowski space. Our values of $(c,\delta)$ lie in the second range. This is a heuristic picture. It does not fix the sign, as the control $(2,\frac{37}{10})$ shows.
 \end{remark}
 
 \section{Proof of Theorem \ref{B}(a)}\label{sA}
@@ -324,7 +324,7 @@ program & used for & arithmetic\\\midrule
 Ball arithmetic is that of the library Arb \cite{Arb}, used through python-flint. Theorem~\ref{C} uses Theorem~\ref{B} only through the existence of one negative symbol with strict labels. The two programs for $U$ take $f_l^0$ from different formulas; the programs for $V$ share the recurrence of Lemma~\ref{rad}(i). In \texttt{symbols.py} the functions $f_l$ come from a one-dimensional integral, in \texttt{float\_check.py} from the recurrence. The centre of the spherical harmonics can be moved between $x_1$ and $x_2$; the exact value does not depend on it, and the change measures the error of the cut in $l$.
 
 \section{Search for earlier work}\label{search}
-On 24 December 2026 we looked for an earlier negative value or an earlier answer. We read or searched the text of \cite{BaCh,CC,BCHT,BCE,BS,FL,Pf,Pf2,P,Ch,W,Sa,JOP}, of the 2003 thesis of D.~Oriti (gr-qc/0311066), and of arXiv:gr-qc/0508088, 0704.0278, 0908.4476, 2501.10115 and 2607.22412. We went through the titles of the works that INSPIRE lists as citing \cite{BaCh}, and of those since 2019 that cite \cite{BC,BB,CC,BCHT,BCE,BS,FL,Ch}; the titles in the arXiv listings gr-qc and math-ph from October to 24 December 2026, with a filter; and the answers of INSPIRE full text search, Semantic Scholar, DataCite, Zenodo, HAL, GitHub, MathOverflow and web search to queries on the sign of 10j symbols. None of these contains a negative value or settles the question. \emph{Not opened:} the talk of J.~D.~Christensen at the conference Loops 05 (the server did not answer) and the doctoral theses of J.~W.~Cherrington and I.~Khavkine (not found). The server hexagonmath.org was not searched as a whole; we know only the record \cite{Sa}. If you know earlier work, please tell us, and it will be credited.
+On 24 December 2026 we looked for an earlier negative value or an earlier answer. We read or searched the text of \cite{BaCh,CC,BCHT,BCE,BS,FL,Pf,Pf2,P,Ch,W,Sa,JOP}, of the 2003 thesis of D.~Oriti (gr-qc/0311066), and of arXiv:gr-qc/0508088, 0704.0278, 0908.4476, 2501.10115 and 2607.22412. We went through the titles of the works that INSPIRE lists as citing \cite{BaCh}, and of those since 2019 that cite \cite{BC,BB,CC,BCHT,BCE,BS,FL,Ch}; the titles in the arXiv listings gr-qc and math-ph from October to 24 December 2026, with a filter; and the answers of INSPIRE full text search, Semantic Scholar, DataCite, Zenodo, HAL, GitHub, MathOverflow and web search to queries on the sign of 10j symbols. None of these contains a negative value or settles the question. \emph{Not opened:} the talk of J.~D.~Christensen at the conference Loops 05 (the server did not answer) and the doctoral theses of J.~W.~Cherrington and I.~Khavkine (not found). On hexagonmath.org we used only the public works interface: it gives the record \cite{Sa} for the word 10j, and nothing for Barrett--Crane and for spin foam. If you know earlier work, please tell us, and it will be credited.
 
 \section*{Use of AI tools}
 Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. The proofs are not formalized in a proof assistant, and nobody outside the project has checked them.
@@ -347,7 +347,7 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{PR} A.~Perez, C.~Rovelli, Spin foam model for Lorentzian general relativity, Phys.\ Rev.\ D 63 (2001) 041501, arXiv:gr-qc/0009021.
 \bibitem{Pf} H.~Pfeiffer, Positivity of relativistic spin network evaluations, Adv.\ Theor.\ Math.\ Phys.\ 6 (2003) 827--846, arXiv:gr-qc/0211106.
 \bibitem{Pf2} H.~Pfeiffer, On the causal Barrett--Crane model: measure, coupling constant, Wick rotation, symmetries, and observables, Phys.\ Rev.\ D 67 (2003) 064022, arXiv:gr-qc/0212049.
-\bibitem{Sa} A.~Sadahiro, Global equal-weight asymptotics of normalized Lorentzian $10j$ integrals, manuscript, version 2, 7 December 2026, hexagon:2612.00603v2. (It states that no external peer review has been performed.)
+\bibitem{Sa} A.~Sadahiro, Global equal-weight asymptotics of normalized Lorentzian $10j$ integrals, manuscript, version 2, 7 December 2026, hexagon:2612.00603v2. (Its record states: ``No independent human expert review has been performed.'')
 \bibitem{W} J.~L.~Willis, Recent work on computing Lorentzian spin foams, slides of a talk at Loops '07, 26 June 2007.
 \end{thebibliography}
 \end{document}
