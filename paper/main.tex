@@ -7,15 +7,14 @@
 \newcommand{\R}{\mathbb R}\newcommand{\HH}{\mathbb H}\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}\newcommand{\La}{\Lambda}
 \newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Res}{\operatorname{Res}}\newcommand{\nn}[2]{\lVert #1\rVert_{#2}}\newcommand{\sq}[4]{[#1;#2;#3;#4]}
 \emergencystretch=2em
-% Equal labels: the certified interval of Theorem 5 is [0,\pmax]. This block is the ONLY place that has to be changed if [100,160] is certified by a
-% finished public run: replace \widefalse by \widetrue. The last macro is then the line that begins with RESULT of the job for [100,160]; fill in its two numbers.
-\newif\ifwide\widefalse
+% Equal labels: the certified interval of Theorem 5 is [0,\pmax].
+\newif\ifwide\widetrue
 \newcommand{\pmax}{\ifwide160\else100\fi}
 \newcommand{\pointsB}{\ifwide, and at $889$ points between $\frac{688}7$ and $\frac{1132}7$\fi}
-\newcommand{\quotB}{$\mathbf{??}$ near $p=\mathbf{??}$}
+\newcommand{\quotB}{$0.761$ near $p=159.9$}
 \title{Lorentzian 10j symbols can be negative}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.2, 24 December 2026. Not peer reviewed.}
+\date{Preprint, version 1.3, 24 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 
@@ -70,7 +69,7 @@ The labels are $1,7,4,4$ at the nodes $1$ and $3$, $1,1,1,1$ at node $2$, and $4
 \begin{theorem}\label{F}
 $T(p,\dots,p)>0$ for all real $p$ with $0\le p\le\pmax$ (all ten labels equal).
 \end{theorem}
-The proof in Sections~\ref{sE} and \ref{sH} is by hand, except for upper sums for explicit integrals and for certified values: of $T$ at $458$ points $p$ between $\frac3{10}$ and $5$, and of $T$ and its derivative at $985$ points between $\frac{33}{10}$ and $\frac{1017}{10}$\pointsB. Each of these values comes from one program, which assumes that the library functions of \texttt{numpy} have a stated accuracy. That $T>0$ for sufficiently small equal labels is clear from $T(0,\dots,0)>0$ and continuity; the theorem gives an explicit interval. (Version 1.1 of this paper had $5$ in place of $\pmax$.)
+The proof in Sections~\ref{sE} and \ref{sH} is by hand, except for upper sums for explicit integrals and for certified values: of $T$ at $458$ points $p$ between $\frac3{10}$ and $5$, and of $T$ and its derivative at $985$ points between $\frac{33}{10}$ and $\frac{1017}{10}$\pointsB. Each of these values comes from one program, which assumes that the library functions of \texttt{numpy} have a stated accuracy. That $T>0$ for sufficiently small equal labels is clear from $T(0,\dots,0)>0$ and continuity; the theorem gives an explicit interval. (Version 1.1 of this paper had $5$ in place of $\pmax$, version 1.2 had $100$.)
 
 \begin{theorem}\label{H}
 $T(p,\dots,p)>0$ for every real $p\ge p_0:=10^{10^{15}}$ (all ten labels equal).
@@ -523,22 +522,22 @@ So this is, as in Section~\ref{sD}, a proof with a written rounding analysis and
 
 \emph{Result} of a public run. The last line of \texttt{sampling.py} for the interval $[5,100]$ is
 \begin{center}\small\texttt{RESULT equal labels: T(p,...,p) > 0 certified for all p in [5,100]; smallest quotient lower bound/value 0.743 near p=99.6; 985 points}\end{center}
-\ifwide The line for $[100,160]$, with $889$ points, has the smallest quotient \quotB. \fi This proves Theorem~\ref{F} for $5\le p\le\pmax$. The $985$ enclosures are stored in the file \texttt{values\_5\_100.txt}. Some of them, in the form $p^{12}\,T(p,\dots,p)$ and rounded outwards:
+\ifwide The line for $[100,160]$, with $889$ points, has the smallest quotient \quotB. \fi This proves Theorem~\ref{F} for $5\le p\le\pmax$. The enclosures are stored in the files \texttt{values\_5\_100.txt} and \texttt{values\_100\_160.txt}. Some of them, in the form $p^{12}\,T(p,\dots,p)$ and rounded outwards:
 \begin{center}\small
-\begin{tabular}{@{}lccccccc@{}}\toprule
-$p$ & $5$ & $10$ & $20$ & $40$ & $60$ & $80$ & $100$\\\midrule
-lower bound & $0.077$ & $0.102$ & $0.120$ & $0.133$ & $0.139$ & $0.142$ & $0.144$\\
-upper bound & $0.082$ & $0.112$ & $0.138$ & $0.154$ & $0.162$ & $0.166$ & $0.169$\\\bottomrule
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+$p$ & $5$ & $10$ & $20$ & $40$ & $60$ & $80$ & $100$ & $120$ & $140$ & $160$\\\midrule
+lower bound & $0.077$ & $0.102$ & $0.120$ & $0.133$ & $0.139$ & $0.142$ & $0.144$ & $0.145$ & $0.146$ & $0.146$\\
+upper bound & $0.082$ & $0.112$ & $0.138$ & $0.154$ & $0.162$ & $0.166$ & $0.169$ & $0.171$ & $0.173$ & $0.175$\\\bottomrule
 \end{tabular}
 \end{center}
-\emph{Controls.} The same program gives $f(2)$ and $f(5)$ in agreement with Section~\ref{sE}. With cut-offs that are too small ($p=20$) it does not certify a sign. With half of the points \texttt{sampling.py} does not certify the interval $[5.2,99.8]$, and with the wrong sign of the one value $g(50)$ it does not certify $[5,100]$. A floating point program with another centre of expansion gives $p^{12}f(p)=10531$ for $p=4$ and $12030$ for $p=5$; in this unit the enclosure for $p=5$ is $12031\pm318$. There is one certifying program. \qed
+\emph{Controls.} The same program gives $f(2)$ and $f(5)$ in agreement with Section~\ref{sE}. With cut-offs that are too small ($p=20$) it does not certify a sign. With half of the points \texttt{sampling.py} does not certify the interval $[5.2,99.8]$, and with the wrong sign of the one value $g(50)$ it does not certify $[5,100]$. The same two controls are made for $[100,160]$, with half of the points and with the wrong sign of $g(130)$. A floating point program with another centre of expansion gives $p^{12}f(p)=10531$ for $p=4$ and $12030$ for $p=5$; in this unit the enclosure for $p=5$ is $12031\pm318$. There is one certifying program. \qed
 
 \emph{What is open.} We have no proof of $T(p,\dots,p)>0$ for all $p$: by Theorems~\ref{F} and \ref{H} the question is left for $\pmax<p<10^{10^{15}}$. For large equal labels Baez, Christensen and Egan \cite[Section 6]{BCE} predict, in our normalization, $T(p,\dots,p)\sim0.17\,p^{-12}$ from the degenerate configurations. They support this by numerical values and write that the claim ``still requires proof''. A.~Sadahiro \cite{Sa} announced a ``candidate'' proof of $T=n^{-12}(C+O(n^{-\omega}))$ with $C>0$ and some $\omega>0$, uniformly for labels $n+r_{ij}$, $|r_{ij}|\le\frac14$; no number is given from which on $T>0$. We have not checked this manuscript. Theorem~\ref{H} says less, since it gives no asymptotic formula and treats only equal labels; but it gives a number.
 
 \section{Programs}\label{prog}
 The programs are in the public repository
 \begin{center}\url{https://github.com/arhancanli/quantavane-negative-10j-symbols}\end{center}
-Every program in the table except the C routine \texttt{kern.c} ends with a line \texttt{RESULT}. The workflow \texttt{checks.yml} in the repository runs all of them, \texttt{equal\_large.py} only for three of the $985$ labels, and it fails if a certificate fails or if a control does not give the opposite answer. The workflow \texttt{equal-large.yml} computes all $985$ values for Section~\ref{sH} again, which takes about two hours on $19$ machines, and compares them with the stored values. Appendix~\ref{tail} uses no program.
+Every program in the table except the C routine \texttt{kern.c} ends with a line \texttt{RESULT}. The workflow \texttt{checks.yml} in the repository runs all of them, \texttt{equal\_large.py} only for three of the $985$ labels, and it fails if a certificate fails or if a control does not give the opposite answer. The workflow \texttt{equal-large.yml} computes all $985$ values for Section~\ref{sH} again, which takes about two hours on $19$ machines, and compares them with the stored values. The $889$ values between $\frac{688}7$ and $\frac{1132}7$ were computed once, in public runs of the same programs in another repository (\url{https://github.com/arhancanli/quantavane-two-source-de-sitter}, branches \texttt{interval-tests-55} and \texttt{interval-tests-67}); that takes several hours on $19$ machines and is not repeated here. The step from these values to the interval is repeated in \texttt{checks.yml}. Appendix~\ref{tail} uses no program.
 \begin{center}\small
 \begin{tabular}{@{}lp{6.6cm}l@{}}\toprule
 program & used for & arithmetic\\\midrule

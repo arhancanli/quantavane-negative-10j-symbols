@@ -153,7 +153,7 @@ jobs:
         env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in ${{ matrix.want }}, '}
         run: ./run_and_check.sh "$WANT" python3 equal_labels.py ${{ matrix.args }}
   equal_interval:
-    name: Theorem 5, equal labels from 5 to 100, stored values, with controls
+    name: Theorem 5, equal labels from 5 to 160, stored values, with controls
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -166,6 +166,9 @@ jobs:
       - name: from 985 stored values to the interval, two controls must be refused
         env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in [5,100]'}
         run: ./run_and_check.sh "$WANT" ./interval_check.sh values_5_100.txt
+      - name: from 889 stored values to the interval from 100 to 160, two controls must be refused
+        env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in [100,160]'}
+        run: ./run_and_check.sh "$WANT" ./interval_check_160.sh values_100_160.txt
   equal_values:
     name: Theorem 5, three of the stored values computed again
     runs-on: ubuntu-latest
