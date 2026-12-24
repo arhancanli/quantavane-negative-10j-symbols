@@ -1,6 +1,6 @@
 # Lorentzian 10j symbols can be negative
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
 
 The Lorentzian 10j symbol is the vertex amplitude of the Lorentzian Barrett-Crane spin foam model: an integral over hyperbolic space that depends on ten labels p_ij ≥ 0, one for each triangle of a 4-simplex. J. C. Baez and J. D. Christensen ([arXiv:gr-qc/0110044](https://arxiv.org/abs/gr-qc/0110044), 2001) conjectured that these symbols are never negative, for "arbitrary nonnegative real numbers" as labels. J. W. Cherrington and J. D. Christensen ([arXiv:gr-qc/0509080](https://arxiv.org/abs/gr-qc/0509080), 2005) called the sign at fixed labels "still an open question".
 
@@ -11,22 +11,25 @@ Notation: [p; a; b; c] means p12 = p, p13 = p14 = p15 = a, p23 = p24 = p25 = b, 
 2. **Theorem 2.** It is also false where all five tetrahedron inequalities hold strictly: [p; 119/5; 20; 2] is negative for some p between 0 and 60, and [p; b + 24/5; b; 5/2] is negative for some p between 0 and 3b, for every large b.
 3. **Theorem 3.** For every finite simplicial 4-complex with at least one 4-simplex, for example a triangulated closed 4-manifold, the Barrett-Crane amplitude at fixed labels takes both signs, each on an open set of labels that satisfy all tetrahedron inequalities strictly. This holds for all positive face and edge amplitudes.
 
-Theorems 1 and 2 name nine labels and an interval for the tenth. Single symbols with ten given labels are computed only numerically, for example T = -2.6e-8 for p12 = p23 = p24 = p25 = 1/2, p13 = p45 = 6, p14 = p15 = p34 = p35 = 7/2 (strict).
+4. **Theorem 4 (new in version 1.1).** Ten explicit labels: for p12 = p23 = p24 = p25 = 1, p14 = p15 = p34 = p35 = 4, p13 = p45 = 7 all five tetrahedron inequalities hold strictly, and -1.9e-9 < T < -5e-10.
+5. **Theorem 5 (new in version 1.1).** If all ten labels are equal to p, then T > 0 for 0 ≤ p ≤ 5.
+
+Theorems 1 and 2 name nine labels and an interval for the tenth. Table 1 of the paper also gives certified enclosures for two positive symbols. Its other values are computed only numerically, for example T = -2.6e-8 for p12 = p23 = p24 = p25 = 1/2, p13 = p45 = 6, p14 = p15 = p34 = p35 = 7/2 (strict).
 
 ## The idea
-If a symbol were nonnegative for all values of p12, then the average over p12 with the weight p12² would be nonnegative. This average puts the points x1 and x2 together, and what is left is one sum of cubes of one-dimensional integrals. For suitable labels the term l = 1 is negative and dominates. For Theorem 2 two families of labels are large, a = b + δ. Then only values p12 < 3b count in the limit, and there the inequalities hold.
+If a symbol were nonnegative for all values of p12, then the average over p12 with the weight p12² would be nonnegative. This average puts the points x1 and x2 together, and what is left is one sum of cubes of one-dimensional integrals. For suitable labels the term l = 1 is negative and dominates. For Theorem 2 two families of labels are large, a = b + δ. Then only values p12 < 3b count in the limit, and there the inequalities hold. Theorem 4 is proved in another way: the symbol is reduced to a sum over 27 values of the distance of x1 and x3, with a bound for every error.
 
 ## What it does not say
 - The theorem of Cherrington and Christensen, that the amplitude integrated over the labels is nonnegative for closed 4-manifolds, is not affected. Their formulation in dual variables has a nonnegative integrand.
 - Statistical methods such as the Metropolis algorithm need nonnegative weights. For the Riemannian Barrett-Crane model nonnegativity is a theorem. For the Lorentzian model, sampling the labels has to keep track of signs. The size of the effect is not measured, and its influence on published computations is unknown to us.
 - The Barrett-Crane model is not the model that is favoured today (EPRL-FK). Nothing is claimed about that model, and nothing about gravity follows directly.
-- Open: equal labels, and labels for which the closure equations have a solution in R³. We found no negative value there, but we tested only a few labels.
+- Open: equal labels p > 5, and labels for which the closure equations have a solution in R³. For large equal labels Baez, Christensen and Egan ([arXiv:gr-qc/0208010](https://arxiv.org/abs/gr-qc/0208010)) predict T ~ 0.17 p^-12, which is positive; we do not know a proof for all p. We found no negative value there, but we tested only a few labels.
 
 ## Earlier work
-We have not found an earlier negative value. Section 9 of the paper lists the places that were searched and those that were not. The formulas for the smaller symbols are due to J. W. Barrett and L. Crane, convergence to J. C. Baez and J. W. Barrett. A. Sadahiro (hexagon:2612.00603v2) claimed positivity for large, nearly equal labels. If you know other earlier work, please open an issue and it will be credited.
+We have not found an earlier negative value. Section 11 of the paper lists the places that were searched and those that were not. The formulas for the smaller symbols are due to J. W. Barrett and L. Crane, convergence to J. C. Baez and J. W. Barrett. A. Sadahiro (hexagon:2612.00603v2) claimed positivity for large, nearly equal labels. If you know other earlier work, please open an issue and it will be credited.
 
 ## What a reader should check
-Lemma 5 (bounds uniform in large labels), step 2 of Section 5 (the limit b → ∞), and the list of error bounds (E1) to (E5) in Section 6 against `certify_window.py`. For part (a) of Theorem 2 there is one rigorous program and a comparison in floating point; for Theorem 1 and part (b) of Theorem 2 there are two rigorous programs each.
+Lemma 5 (bounds uniform in large labels), step 2 of Section 5 (the limit b → ∞), and the list of error bounds (E1) to (E5) in Section 6 against `certify_window.py`. For Theorems 4 and 5: Steps 4 and 5 of Section 8, the rounding constants in `explicit_symbol.py`, and the bound of the second derivative in Section 9 against `curv` in `equal_labels.py`. For part (a) of Theorem 2 and for Theorems 4 and 5 there is one rigorous program each and, except for Theorem 5, a comparison in floating point; for Theorem 1 and part (b) of Theorem 2 there are two rigorous programs each.
 
 ## Programs
 Python 3.12, `pip install python-flint==0.9.0 numpy==2.5.5`. Each program ends with a line that begins with `RESULT`.
@@ -38,10 +41,15 @@ Python 3.12, `pip install python-flint==0.9.0 numpy==2.5.5`. Each program ends w
 | `limit_sum_exact.py` | Theorem 2(b): sign of the limit sum (V in the paper, U(c,δ) in the program), by residues | (c,δ) = (2,37/10), (5/2,1): certified positive |
 | `limit_sum_quadrature.py` | the same sum by the trapezoid rule, ball arithmetic | the same |
 | `certify_window.py 20 19/5 2 34 9/2 40 60` | Theorem 2(a); arguments b, a-b, c, centre and width of the window, cut-offs Λ and L'; about one minute | `certify_window.py 20 2 2 34 9/2 40 60`: average certified positive; `certify_window.py 20 19/5 2 34 9/2 12 14`: cut-offs too small, no certificate |
+| `explicit_symbol.py 7 1 4 1 7 5.4 0.8` | Theorem 4: enclosure of one symbol; arguments p13, p12, p14, p24, p45 (the other labels follow), range R of r, tolerance; about one minute | `... 7 1 4 1 7 3 1` (R too small) and `... 7 1 4 1 7 5 1 cut=0.4`: no certificate; `6 1/2 5 1/2 6 5 20` and `2 2 2 2 2 5 200`: certified positive |
+| `equal_labels.py 3/10 1 1.6e6 small` | Theorem 5 for 0 ≤ p ≤ 1; the workflow has the eight other intervals up to p = 5; calls `explicit_symbol.py` at every grid point, 458 points in all | none |
 | `float_check.py 16` | floating point: single symbols and the averages of `certify_window.py` with other formulas | the average for a = 22, b = 20, c = 2 is positive |
 | `symbols.py MODE L` | floating point: single symbols at arbitrary labels, for two centres of expansion; modes `thm1`, `strict` | modes `controls` (published values) and `closed` (positive values) |
+| `float_symbols.c`, mode `G 34 1 7 4 4 1 1 1 4 4 7` | floating point: the symbol of Theorem 4 with another centre and another formula for f_l | none |
 
 The comments in `certify_window.py` number the errors in another way than the paper: its E1, E2 are (E1), E3 is (E4), E4 is (E2), E5 is (E3), E6 and E7 are (E5).
+
+**Arithmetic of `explicit_symbol.py` and `equal_labels.py`.** The special functions come from ball arithmetic and are rounded to double precision. The sums are done in double precision with a proved bound for the rounding errors, and the error bounds are upper sums in double precision with a safety factor. The elementary functions of numpy are assumed to be accurate to 1e-12. This is not interval arithmetic for the whole computation.
 
 `run_and_check.sh` runs a program and requires the expected RESULT line. The workflow `Checks` runs everything and fails if a certificate fails or a control gives the wrong answer.
 
