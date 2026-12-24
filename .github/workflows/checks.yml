@@ -126,7 +126,7 @@ jobs:
         env: {WANT: '${{ matrix.want }}'}
         run: ./run_and_check.sh "$WANT" python3 explicit_symbol.py ${{ matrix.args }}
   equal:
-    name: Theorem 5, equal labels in ${{ matrix.want }}
+    name: Theorem 5, equal labels up to 5, ${{ matrix.want }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
@@ -152,6 +152,36 @@ jobs:
       - name: positivity on an interval
         env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in ${{ matrix.want }}, '}
         run: ./run_and_check.sh "$WANT" python3 equal_labels.py ${{ matrix.args }}
+  equal_interval:
+    name: Theorem 5, equal labels from 5 to 100, stored values, with controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install numpy==2.5.5
+      - name: from 985 stored values to the interval, two controls must be refused
+        env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in [5,100]'}
+        run: ./run_and_check.sh "$WANT" ./interval_check.sh values_5_100.txt
+  equal_values:
+    name: Theorem 5, three of the stored values computed again
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: labels 5, 99/10 and 30
+        run: |
+          set -euo pipefail
+          python3 -I equal_large.py 5 99/10 30 quiet=1 > new.txt
+          ./run_and_check.sh "RESULT 3 values computed again: all F > 0, all in agreement" python3 -I check_points.py values_5_100.txt any new.txt
   floating:
     name: Theorem 4, comparison in floating point
     runs-on: ubuntu-latest

@@ -7,14 +7,20 @@
 \newcommand{\R}{\mathbb R}\newcommand{\HH}{\mathbb H}\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}\newcommand{\La}{\Lambda}
 \newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Res}{\operatorname{Res}}\newcommand{\nn}[2]{\lVert #1\rVert_{#2}}\newcommand{\sq}[4]{[#1;#2;#3;#4]}
 \emergencystretch=2em
+% Equal labels: the certified interval of Theorem 5 is [0,\pmax]. This block is the ONLY place that has to be changed if [100,160] is certified by a
+% finished public run: replace \widefalse by \widetrue. The last macro is then the line that begins with RESULT of the job for [100,160]; fill in its two numbers.
+\newif\ifwide\widefalse
+\newcommand{\pmax}{\ifwide160\else100\fi}
+\newcommand{\pointsB}{\ifwide, and at $889$ points between $\frac{688}7$ and $\frac{1132}7$\fi}
+\newcommand{\quotB}{$\mathbf{??}$ near $p=\mathbf{??}$}
 \title{Lorentzian 10j symbols can be negative}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 24 December 2026. Not peer reviewed.}
+\date{Preprint, version 1.2, 24 December 2026. Not peer reviewed.}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Baez and Christensen conjectured in 2001 that the Lorentzian 10j symbols, the vertex amplitudes of the Lorentzian Barrett--Crane spin foam model, are never negative for arbitrary nonnegative real labels. We show that this is false. An explicit example with all five tetrahedron inequalities strict is $p_{12}=p_{23}=p_{24}=p_{25}=1$, $p_{14}=p_{15}=p_{34}=p_{35}=4$, $p_{13}=p_{45}=7$, where the symbol lies between $-1.9\cdot10^{-9}$ and $-5\cdot10^{-10}$. By another method, an average over one label, we find negative symbols for $p_{13}=p_{14}=p_{15}=4$, $p_{23}=p_{24}=p_{25}=1$, $p_{34}=p_{35}=p_{45}=0$ and some $p_{12}$, where the inequalities are violated; and, with strict inequalities, for $p_{13}=p_{14}=p_{15}=\frac{119}5$, $p_{23}=p_{24}=p_{25}=20$, $p_{34}=p_{35}=p_{45}=2$ and some $p_{12}$ between $0$ and $60$, and in a family of labels that tends to infinity. As a consequence, for every finite simplicial 4-complex with at least one 4-simplex the Barrett--Crane amplitude at fixed labels, with any positive face and edge amplitudes, takes both signs on open sets of labels. If all ten labels are equal to $p$, the symbol is positive for $0\le p\le5$; for larger equal labels the sign is open. The proofs are by hand, except for the values of explicit sums and integrals, which are certified by computer: in exact and ball arithmetic, or, for the explicit example and for equal labels, in double precision with a written bound for the rounding errors. The theorem of Cherrington and Christensen, that the amplitude integrated over the labels is nonnegative for closed 4-manifolds, is not affected. The results concern this one model; nothing is claimed about the EPRL--FK model.
+Baez and Christensen conjectured in 2001 that the Lorentzian 10j symbols, the vertex amplitudes of the Lorentzian Barrett--Crane spin foam model, are never negative for arbitrary nonnegative real labels. We show that this is false. An explicit example with all five tetrahedron inequalities strict is $p_{12}=p_{23}=p_{24}=p_{25}=1$, $p_{14}=p_{15}=p_{34}=p_{35}=4$, $p_{13}=p_{45}=7$, where the symbol lies between $-1.9\cdot10^{-9}$ and $-5\cdot10^{-10}$. By another method, an average over one label, we find negative symbols for $p_{13}=p_{14}=p_{15}=4$, $p_{23}=p_{24}=p_{25}=1$, $p_{34}=p_{35}=p_{45}=0$ and some $p_{12}$, where the inequalities are violated; and, with strict inequalities, for $p_{13}=p_{14}=p_{15}=\frac{119}5$, $p_{23}=p_{24}=p_{25}=20$, $p_{34}=p_{35}=p_{45}=2$ and some $p_{12}$ between $0$ and $60$, and in a family of labels that tends to infinity. As a consequence, for every finite simplicial 4-complex with at least one 4-simplex the Barrett--Crane amplitude at fixed labels, with any positive face and edge amplitudes, takes both signs on open sets of labels. If all ten labels are equal to $p$, the symbol is positive for $0\le p\le\pmax$ and for all $p\ge10^{10^{15}}$. The second bound is only a statement of principle, without practical value; that the symbol is positive for all sufficiently large equal labels was claimed before by A.~Sadahiro. Between the two bounds the sign is open. The proofs are by hand, except for the values of explicit sums and integrals, which are certified by computer: in exact and ball arithmetic, or, for the explicit example and for equal labels, in double precision with a written bound for the rounding errors. The theorem of Cherrington and Christensen, that the amplitude integrated over the labels is nonnegative for closed 4-manifolds, is not affected. The results concern this one model; nothing is claimed about the EPRL--FK model.
 \end{abstract}
 
 \section{The question and the results}\label{intro}
@@ -62,11 +68,16 @@ all five tetrahedron inequalities hold strictly, and $-1.9\cdot10^{-9}<T<-5\cdot
 The labels are $1,7,4,4$ at the nodes $1$ and $3$, $1,1,1,1$ at node $2$, and $4,1,4,7$ at the nodes $4$ and $5$; and $7<9$, $1<3$. The proof in Section~\ref{sD} reduces $T$ to a sum over $27$ values of $d(x_1,x_3)$ with a complete error bound. In units of $(2\pi^2)^{-4}$ the sum is $-1.765\cdot10^{-4}$, and the errors add up to less than $0.99\cdot10^{-4}$. One program certifies the numbers; it takes the special functions from ball arithmetic and does the sums in double precision with a proved bound for the rounding errors, assuming that the elementary functions of the library \texttt{numpy} are accurate to $10^{-12}$. Theorem~\ref{D} is independent of Theorems~\ref{A} and \ref{B}, and either of Theorems \ref{B} and \ref{D} is enough for Theorem~\ref{C}.
 
 \begin{theorem}\label{F}
-$T(p,\dots,p)>0$ for all $0\le p\le5$ (all ten labels equal).
+$T(p,\dots,p)>0$ for all real $p$ with $0\le p\le\pmax$ (all ten labels equal).
 \end{theorem}
-The proof in Section~\ref{sE} is by hand, except for certified values at $458$ points $p$ between $\frac3{10}$ and $5$ and for upper sums for two explicit integrals. That $T>0$ for sufficiently small equal labels is clear from $T(0,\dots,0)>0$ and continuity; the theorem gives an explicit interval.
+The proof in Sections~\ref{sE} and \ref{sH} is by hand, except for upper sums for explicit integrals and for certified values: of $T$ at $458$ points $p$ between $\frac3{10}$ and $5$, and of $T$ and its derivative at $985$ points between $\frac{33}{10}$ and $\frac{1017}{10}$\pointsB. Each of these values comes from one program, which assumes that the library functions of \texttt{numpy} have a stated accuracy. That $T>0$ for sufficiently small equal labels is clear from $T(0,\dots,0)>0$ and continuity; the theorem gives an explicit interval. (Version 1.1 of this paper had $5$ in place of $\pmax$.)
 
-\emph{What is not given.} Theorems \ref{A} and \ref{B} name nine labels and an interval for the tenth, not ten numbers. In Theorem \ref{B}(b) no value of $b_0$ is given. Table~\ref{tab} lists single symbols with ten given labels. For three of them an enclosure is certified, the other values are numerical.
+\begin{theorem}\label{H}
+$T(p,\dots,p)>0$ for every real $p\ge p_0:=10^{10^{15}}$ (all ten labels equal).
+\end{theorem}
+A.~Sadahiro \cite{Sa} was the first to claim that $T$ is positive for all sufficiently large, nearly equal labels, without an explicit bound. Here we give an explicit number, for exactly equal labels. The proof is in Appendix~\ref{tail}. It is written by hand, uses no program and does not depend on \cite{Sa}. \emph{The number $p_0$ has no practical value.} It is not optimised, and it is far beyond any computation, so Theorems~\ref{F} and \ref{H} do not meet: for $\pmax<p<p_0$ we prove nothing.
+
+\emph{What is not given.} Theorems \ref{A} and \ref{B} name nine labels and an interval for the tenth, not ten numbers. In Theorem \ref{B}(b) no value of $b_0$ is given. Theorems \ref{F} and \ref{H} are about ten equal labels only. Table~\ref{tab} lists single symbols with ten given labels. For three of them an enclosure is certified, the other values are numerical.
 
 \begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}lllll@{}}\toprule
@@ -98,16 +109,16 @@ This average runs over all $p_{12}$, also over those that violate $p_{12}<3b$. F
 \end{itemize}
 
 \subsection*{What may still be true}
-In the following cases we found no negative value, but we tested only a few labels. Apart from Theorem~\ref{F} we prove nothing.
+In the following cases we found no negative value, but we tested only a few labels. Apart from Theorems~\ref{F} and \ref{H} we prove nothing.
 \begin{itemize}
-\item \emph{Equal labels:} is $T(p,\dots,p)>0$ also for $p>5$? For large equal labels Baez, Christensen and Egan predict positive values \cite{BCE}. A.~Sadahiro \cite{Sa} claimed a proof for labels $n+r_{ij}$ with $|r_{ij}|\le\frac14$ and $n\to\infty$.
+\item \emph{Equal labels:} is $T(p,\dots,p)>0$ also for $\pmax<p<10^{10^{15}}$? For large equal labels Baez, Christensen and Egan predict positive values \cite{BCE}. A.~Sadahiro \cite{Sa} claimed a proof for labels $n+r_{ij}$ with $|r_{ij}|\le\frac14$ and $n\to\infty$, without an explicit bound for $n$. In floating point $p^{12}\,T(p,\dots,p)$ increases at all labels that we computed, up to $160$.
 \item \emph{Solvable closure:} is $T\ge0$ if there are unit vectors $n_{ij}=-n_{ji}\in\R^3$ with $\sum_jp_{ij}n_{ij}=0$ at every node $i$?
 \item \emph{Large labels:} is $T(\lambda p)>0$ for large $\lambda$ if closure is solvable? For strict labels without this condition we make no statement about the limit $\lambda\to\infty$. In Theorem \ref{B}(b) the labels are not scaled by a common factor.
 \end{itemize}
 The labels of Theorems \ref{A}, \ref{B} and \ref{D} say nothing about the last two questions, because closure is not solvable for them. For Theorem \ref{A} this is clear, since closure implies the tetrahedron inequalities. For Theorem \ref{D} put $v_{ij}=p_{ij}n_{ij}$. Closure at node $1$ gives $|v_{14}+v_{15}|=|v_{12}+v_{13}|\ge6$, hence $v_{14}\cdot v_{15}\ge2$. In the same way $v_{34}\cdot v_{35}$, $v_{14}\cdot v_{34}$ and $v_{15}\cdot v_{35}$ are at least $2$ (nodes $3$, $4$, $5$). So $|v_{14}+v_{15}+v_{34}+v_{35}|^2\ge64+16+2(v_{14}\cdot v_{35}+v_{15}\cdot v_{34})\ge16$. But the nodes $1$ and $3$ together say that this sum is $-v_{12}-v_{32}$, of length at most $2$. For $\sq pabc$ with $a-b>\sqrt3\,c$ it is seen as follows. Closure at the nodes $3,4,5$ says that $c\,(e_1-e_3)$, $c\,(e_2-e_1)$ and $c\,(e_3-e_2)$, with $e_1=n_{34}$, $e_2=n_{45}$, $e_3=n_{53}$, are equal to $-(a\,n_{j1}+b\,n_{j2})$ for $j=3,4,5$. These vectors have length at least $a-b$. But $|e_1-e_2|^2+|e_2-e_3|^2+|e_3-e_1|^2=9-|e_1+e_2+e_3|^2\le9$, so one of the three distances is at most $\sqrt3$. In Theorem \ref{B} the quotient $(a-b)/c$ is $1.9$ or $1.92$, and $\sqrt3<1.74$.
 
 \subsection*{Related work}
-The model and the closed formulas for the 3-valent and 4-valent symbols used in Lemma~\ref{pos} are due to Barrett and Crane \cite{BC}. Convergence of \eqref{T} is a theorem of Baez and Barrett \cite{BB}; Christensen \cite{Ch} gave a short proof. The asymptotics was studied in \cite{BCE,BS,FL}. Pfeiffer \cite{Pf} proved nonnegativity for compact groups and notes that the Lorentzian case is not covered. Perez's review \cite{P} reports that positivity seems to hold numerically. Willis \cite{W} presented recoupling formulas for the Lorentzian 10j symbol. We have not found an earlier negative value or an earlier answer to the question; Section~\ref{search} says where we looked.
+The model and the closed formulas for the 3-valent and 4-valent symbols used in Lemma~\ref{pos} are due to Barrett and Crane \cite{BC}. Convergence of \eqref{T} is a theorem of Baez and Barrett \cite{BB}; Christensen \cite{Ch} gave a short proof. The asymptotics for large labels was studied by Baez, Christensen and Egan \cite{BCE}, by Barrett and Steele \cite{BS}, and by Freidel and Louapre \cite{FL}. Pfeiffer \cite{Pf} proved nonnegativity for compact groups and notes that the Lorentzian case is not covered. Perez's review \cite{P} reports that positivity seems to hold numerically. Sadahiro \cite{Sa} announced an asymptotic formula with a positive leading coefficient for large, nearly equal labels; see the end of Section~\ref{sH}. Willis \cite{W} presented recoupling formulas for the Lorentzian 10j symbol. We have not found an earlier negative value or an earlier answer to the question; Section~\ref{search} says where we looked.
 
 \section{Tools}\label{tools}
 \begin{lemma}\label{conv}
@@ -402,8 +413,9 @@ The first row gives $-2.746\cdot10^{-4}\le(2\pi^2)^4T\le-0.785\cdot10^{-4}$, tha
 
 There is one certifying program. The floating point program \texttt{float\_symbols.c} uses $x_1$ as the centre, another formula for $f_l$ and no error bound. It gives $-1.7675\cdot10^{-4}$ for $(2\pi^2)^4T$. \qed
 
-\section{Equal labels}\label{sE}
-\begin{proof}[Proof of Theorem \ref{F}]
+\section{Equal labels up to $5$}\label{sE}
+We prove Theorem~\ref{F} here for $0\le p\le5$. The labels from $5$ to $\pmax$ follow in Section~\ref{sH}.
+\begin{proof}[Proof of Theorem \ref{F} for $0\le p\le5$]
 Let $f(p)=(2\pi^2)^4\,T(p,\dots,p)$ and $p_*=\frac3{10}$. Since $K_p=\operatorname{sinc}(pr)K_0$ with $\operatorname{sinc}u=\frac{\sin u}u$, we have $f(p)=\int\prod_{i<j}K_0(x_i,x_j)\,\Sigma_p$, $\Sigma_p=\prod_{i<j}\operatorname{sinc}(p\,r_{ij})$.
 
 \emph{Step 1: $0\le p\le\frac3{10}$.} Let $0\le q\le p_*$.
@@ -420,12 +432,113 @@ All labels are equal, so for each term we may choose the edge that takes the pla
 where $d$ and $d'$ are the distances of $x$ from two points at distance $r$. The right side decreases in $q$, so its value at $p$ bounds $|f''|$ on $[p,p+\eta]$. The program \texttt{equal\_labels.py} evaluates it with upper sums and calls \texttt{explicit\_symbol.py} for enclosures of $f$ at $458$ points, with step $\frac15$ in $r$ for $p\le3$ and $\frac18$ for $p>3$. In the public run the lower bound of $f$ is positive on every interval between neighbouring points, and it is at least a quarter of the smaller lower bound at the two ends. The library error of the weights, see (D5), is below $10^{-3}f$. For example, $1.29\cdot10^3<f(1)<1.59\cdot10^3$, $1.24<f(2)<1.53$ and $4.17\cdot10^{-5}<f(5)<5.69\cdot10^{-5}$.
 \end{proof}
 
-\emph{What is open.} We do not know a proof of $T(p,\dots,p)>0$ for all $p$. For large equal labels Baez, Christensen and Egan \cite[Section 6]{BCE} predict, in our normalization, $T(p,\dots,p)\sim0.17\,p^{-12}$ from the degenerate configurations. They support this by numerical values and write that the claim ``still requires proof''. A.~Sadahiro \cite{Sa} claimed a proof of positivity for large, nearly equal labels. An explicit $p_0$ with $T>0$ for all $p\ge p_0$ is not known to us. With such a number one could try to treat the interval between $5$ and $p_0$ as in Step 2.
+\section{Equal labels from $5$ to $\pmax$}\label{sH}
+For larger labels the method of Section~\ref{sE} is too expensive: the bound for $f''$ is of the order $p^2f$, and the norm bound \eqref{hs} loses a power of $p$. We change three things. The Hilbert--Schmidt norm of the matrices is computed exactly; it then bounds the tails in $r$ and in $l$; and the points $p$ are joined by a sampling formula for functions that are analytic in a strip.
+
+All labels are equal to $p\ge5$. We write $K=K_p$, $f_l=f_l^p$, $W=K(x_1,\cdot)K(x_3,\cdot)$, $r=d(x_1,x_3)$, $s=\frac r2$, $M=M(r)=M^{pp}(W)$, $f(p)=(2\pi^2)^4T(p,\dots,p)$ and $g(p)=p^{10}f(p)$. By \eqref{red}
+\begin{equation}\label{eqf}
+f(p)=\frac{4\pi}p\int_0^\infty\sinh r\,\sin(pr)\,G(r)\dd r,\qquad G(r)=\Tr M(r)^3 .
+\end{equation}
+The complete graph has the same symmetry for all edges, so the derivative of $T(p,\dots,p)$ is ten times the derivative in the label $p_{13}$, on which $G$ does not depend:
+\begin{equation}\label{eqd}
+f'(p)=40\pi\int_0^\infty\sinh r\Bigl[\frac{r\cos pr}p-\frac{\sin pr}{p^2}\Bigr]G(r)\dd r .
+\end{equation}
+
+\begin{lemma}[Exact norm]\label{hsx}
+Let $\theta(\lambda)=\theta_3(p,p,\lambda)$, $\alpha_q(\lambda)=4\pi\int_0^\infty\sinh^2d\;\frac{\sin pd}{p\sinh d}\,f^p_q(d)f^\lambda_q(d)\dd d$ and $B_q=\frac1{2\pi^2}\int_0^\infty\theta\,\alpha_q^2\,\lambda^2\dd\lambda$. Then
+\[\nn{M(r)}2^2=\sum_{q\ge0}(2q+1)f_q(r)^2B_q .\]
+Moreover $\alpha_0=\theta$, and with $s'_q=\sqrt{q^2+\lambda^2}$, for $q\ge0$,
+\begin{equation}\label{rec}
+(q+1)s_{q+1}s'_{q+1}\alpha_{q+1}+q\,s_qs'_q\alpha_{q-1}=(2q+1)\bigl(q(q+1)+\tfrac{1+\lambda^2}2\bigr)\alpha_q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{hs} the left side is $\iint W(x)W(y)K(x,y)^2$, and $K^2=\frac1{2\pi^2}\int_0^\infty\theta(\lambda)K_\lambda\lambda^2\dd\lambda$ by the Plancherel formula. Use polar coordinates around $x_1$ and expand $K(x_3,\cdot)$ and $K_\lambda$ by Lemma~\ref{rad}. The angular integrals leave $\sum_q(2q+1)f_q(r)^2\alpha_q(\lambda)^2$. For \eqref{rec} let $k=\frac{\sin pd}{p\sinh d}$, $C=\coth d$, $u=f^p_q\sinh d$, $v=f^\lambda_q\sinh d$ and $Q=q(q+1)$. By \eqref{lad} the left side of \eqref{rec}, divided by $4\pi(2q+1)$, is
+\[(Q+1)\int kC^2uv-\int kC(uv)'+\int ku'v' ,\qquad 2u'v'=(uv)''-\Bigl(\frac{2Q}{\sinh^2d}-p^2-\lambda^2\Bigr)uv .\]
+Integrate by parts; there are no boundary terms. With $C^2=1+\sinh^{-2}d$ and $k''+2Ck'=-(1+p^2)k$ all terms with $\sinh^{-2}d$ cancel, and $\bigl(Q+\frac{1+\lambda^2}2\bigr)\int kuv$ is left.
+\end{proof}
+
+\begin{lemma}[Large $q$]\label{lq}
+For $q\ge1$ and every $t>\frac1p$
+\[p^6B_q\le\frac{151.95\,p^2}{q(q+1)}\Bigl[\frac{t(q+1)}{2q+1}+\frac{0.6456}{t^2p^2-1}\Bigr],\qquad p^6B_q\le\frac{151.95\,p}{q(q+1)}\Bigl[\frac{1.7(q+1)}{2q+1}+0.677\Bigr].\]
+\end{lemma}
+\begin{proof}
+By the formula for $\theta_3$ in the proof of Lemma~\ref{pos}, $\theta(\lambda)\le\frac{\pi^2}{p^2}\frac{\tanh(\pi\lambda/2)}\lambda$. With $x=\frac{\pi\lambda}2$ and $\sinh^{-2}x\ge x^{-2}-\frac13$ we have $\frac32\lambda^2\coth^2x-\lambda^2=\frac2{\pi^2}\bigl[x^2+\frac{3x^2}{\sinh^2x}\bigr]\ge\frac6{\pi^2}>0.6$. So $\theta(\lambda)\le1.2248\,\frac{\pi^2}{p^2}(\lambda^2+0.6)^{-1/2}$. On $L^2(0,\infty)$ let $H=-\frac{d^2}{dd^2}+\frac{q(q+1)}{\sinh^2d}$. Its eigenfunctions are $f^\lambda_q\sinh d$ with the spectral measure $\frac2\pi\lambda^2\dd\lambda$, and for $\psi=\frac1p\sin(pd)f_q(d)$
+\[\frac1{2\pi^2}\int_0^\infty\alpha_q^2\,\varphi(\lambda^2)\,\lambda^2\dd\lambda=4\pi\langle\psi,\varphi(H)\psi\rangle .\]
+Since $H+0.6\ge V:=\frac{q(q+1)}{\sinh^2d}+0.6$ and $x\mapsto-x^{-1/2}$ is operator monotone, $B_q\le1.2248\,\frac{4\pi^3}{p^4}\int_0^\infty f_q^2\,V^{-1/2}\dd d$. Here $\int f_q^2\le\frac1{q(2q+1)}$ by Lemma~\ref{rad}(ii). By \eqref{ode} the function $u'^2+\bigl(p^2-\frac{q(q+1)}{\sinh^2d}\bigr)u^2$, $u=f_q\sinh d$, increases to $1$, so
+\begin{equation}\label{fq}
+f_q(d)^2\le\frac1{p^2\sinh^2d-q(q+1)}\qquad\text{if }p^2\sinh^2d>q(q+1).
+\end{equation}
+For the first bound split at $\sinh^2d_0=t^2q(q+1)$; use $V^{-1/2}\le\frac{\sinh d}{\sqrt{q(q+1)}}\le t$ below, and $V^{-1/2}\le0.6^{-1/2}$ and \eqref{fq} above, with $\coth d_0-1\le\frac1{2t^2q(q+1)}$. For the second use $V^{-1/2}\le\frac{\sinh d}{\sqrt{q(q+1)}}$ everywhere and split at $x:=\frac{p\sinh d}{\sqrt{q(q+1)}}=1.7$; above, $dd\le\frac{dx}x$ and $\int_{1.7}^\infty\frac{dx}{x^2-1}=\frac12\ln\frac{2.7}{0.7}<0.677$.
+\end{proof}
+
+\begin{lemma}[Cut in $l$]\label{cut}
+Let $M=\begin{pmatrix}A&X\\X^t&Y\end{pmatrix}$ be the splitting into $l\le L$ and $l>L$, and $\eps=\nn M2^2-\nn A2^2$. Suppose that $X$ vanishes on the rows $l\le L_1$, and let $A'$ be the block $L_1<l,l'\le L$ of $A$. With the operator norm $|\cdot|$,
+\[|\Tr M^3-\Tr A^3|\le\tfrac32\,(|A'|+|Y|)\,\eps .\]
+If $X$ has on the rows $l\le L_1$ a part of Hilbert--Schmidt norm at most $\sqrt x$, one has to add $3|A|(2\sqrt{x\eps}+x)$.
+\end{lemma}
+\begin{proof}
+The difference is $3\Tr(AXX^t)+3\Tr(XYX^t)+\Tr Y^3$, and $2\nn X2^2+\nn Y2^2=\eps$.
+\end{proof}
+The norm of $Y$ is at most $\sqrt\eps$. Another bound: if $|W|\le v(d)$, then $-M(v)\le M(W)\le M(v)$ and $M(v)$ is diagonal, so $|Y|\le\max_{l>L}4\pi\int v\,\sinh^2d\,f_l^2\dd d$. We take $v=\min\bigl(1,\frac1{p\sinh s},\frac1{p^2(\sinh^2d-\sinh^2s)}\bigr)$ (the last for $d>s$, see Step 5 of Section~\ref{sD}). For $d<d_0$ with $(1+p^2)\sinh^2d_0\le(L+1)(L+2)$ we use $f_l^2\le\frac{\rho_L(d)}{2L+3}$, where $\rho_L$ increases by Lemma~\ref{rad}(iv), and beyond $d_0$ we use $\int f_l^2\le\frac{\arctan(p/(L+1))}{p(2L+3)}$.
+
+\begin{lemma}[Strip]\label{strip}
+$f$ extends to an analytic function in $|\operatorname{Im}z|<\frac12$, and for $|\operatorname{Im}z|\le a<\frac12$
+\[|z^{10}f(z)|\le C_a:=4\pi\Bigl(\frac{\pi^3}{2\cos^2\pi a}\Bigr)^{3/2}\int_0^\infty\sinh r\,\cosh(ar)\,J_a(r)^{3/2}\dd r,\]
+\[J_a(r)=\frac{2\pi}{\sinh r}\int_r^\infty\frac{4e^{2au}}{\sinh u}\operatorname{artanh}\frac{\tanh(r/2)}{\tanh(u/2)}\dd u .\]
+\end{lemma}
+\begin{proof}
+Let $N$ be the operator with the kernel $|W|^{1/2}|K_z||W|^{1/2}$. The integral of the absolute values of the integrand of $G$ is $\Tr N^3\le\nn N2^3$. By Schur's test with $K_0$, as in the proof of Lemma~\ref{G}(ii), the kernel $|K_z|^2$ has norm at most
+\[\frac{4\pi}{|z|^2}\int_0^\infty\frac{r\,|\sin zr|^2}{\sinh r}\dd r=\frac{\pi^3}{2|z|^2}\Bigl[\frac1{\cos^2(\pi\operatorname{Im}z)}-\frac1{\cosh^2(\pi\operatorname{Re}z)}\Bigr],\]
+because $|\sin zr|^2=\frac12(\cosh(2r\operatorname{Im}z)-\cos(2r\operatorname{Re}z))$. In bipolar coordinates $\int|W|^2\le|z|^{-4}J_a(r)$, by the computation in the proof of Lemma~\ref{G}(ii) and $\cosh^2(ad)\cosh^2(ad')\le e^{2a(d+d')}$. Finally $|\sin zr|\le\cosh(ar)$ in \eqref{eqf}. All powers of $|z|$ cancel. For $r\to\infty$ the integrand is of the order $r^{3/2}e^{-(2-4a)r}$. So the integral \eqref{T} converges absolutely, locally uniformly for $z\ne0$ in the strip, and defines the extension of $f$; near $z=0$ use Lemma~\ref{conv}.
+\end{proof}
+
+\begin{lemma}[Sampling]\label{samp}
+Let $g$ be analytic with $|g|\le C_a$ on $|\operatorname{Im}z|\le a$. Let $\delta,\sigma>0$, $\psi(x)=e^{-x^2/2\sigma^2}$ and $x_k=p-k\delta$. Then for real $p$
+\[g(p)=\sum_{k\in\mathbb Z}\operatorname{sinc}^2\Bigl(\frac{\pi x_k}\delta\Bigr)\psi(x_k)\Bigl[g(k\delta)\Bigl(1+\frac{x_k^2}{\sigma^2}\Bigr)+x_k\,g'(k\delta)\Bigr]+R,\]
+\[|R|\le\frac{C_a\,e^{a^2/2\sigma^2}}{\pi\sinh^2(\pi a/\delta)}\int_{\R}\frac{e^{-x^2/2\sigma^2}}{\sqrt{x^2+a^2}}\dd x .\]
+\end{lemma}
+\begin{proof}
+Integrate $g(z)\,\psi(p-z)\,\dfrac{\sin^2(\pi p/\delta)}{\sin^2(\pi z/\delta)\,(z-p)}$ over the boundary of the strip and collect the residues at $p$ and at the double poles $k\delta$. On the boundary $|\sin(\pi z/\delta)|\ge\sinh(\pi a/\delta)$.
+\end{proof}
+Sampling formulas with a Gaussian factor are known in numerical analysis; we claim no novelty for this one.
+
+\emph{The certificate.} For given $p$ the integrals \eqref{eqf} and \eqref{eqd} are replaced by trapezoid sums with a step $h\le\frac{2\pi}{4p+32}$, and $G$ at the nodes $r\le3.2$ is computed from finite matrices. The errors are the following. (The comments in \texttt{equal\_large.py} call them E1 to E7.)
+\begin{itemize}
+\item[(H1)] \emph{Rule in $r$.} As in (D1), with $|\frac{\sin pz}p|\le|z|e^{p|\operatorname{Im}z|}$ and $|\partial_p\frac{\sin pz}p|\le|z|^2e^{p|\operatorname{Im}z|}$: for any $y\in(0,\pi)$ the error of $f$ is at most
+\[\frac{4\pi e^{4py}}{\cos^6(y/2)(e^{2\pi y/h}-1)}\int_\R|x+iy|\cosh x\,\Bigl(\frac{\pi^5}2I^0(|x|)\Bigr)^{3/2}dx ,\]
+and for $f'$ the same with $10\,|x+iy|^2$ in place of $|x+iy|$.
+\item[(H2)] \emph{Nodes $r>3.2$.} $|G|\le\nn M2^3$ with Lemma~\ref{hsx}. The numbers $B_q$ are computed for $q\le p\sinh(5.3)+80$ by \eqref{rec} in ball arithmetic and the trapezoid rule in $\lambda$ with step $\frac1{12}$. Its error is bounded in the strip $|\operatorname{Im}\lambda|<1$ by $|\theta|\le\frac{2\pi^2}{p^2y}\tan\frac{\pi y}2$ and $|\alpha_q^2|\le\bigl(\frac{\pi^3}{py\cos^2(\pi y/2)}\bigr)^2$, $y=|\operatorname{Im}\lambda|$. For larger $q$ Lemma~\ref{lq} is used. For $r>4.3$ we use \eqref{fq} for $q\le0.8\,p\sinh r$ and $\sum(2q+1)f_q^2=1$ for the other $q$; for $r>14$ Lemma~\ref{G}(ii).
+\item[(H3)] \emph{Cut in $l$.} $L=\lfloor2p+c\,p\sinh s+20\rfloor$ with $c=1.2$ for $p<20$ and $c=0.6$ for $p\ge20$. Lemma~\ref{cut} with $L_1=L-2\La$, where $\La$ is a cut for the legs: $\sum_{q>\La}(2q+1)|f_q(s)|\le\tau_0:=10^{-17}$, so $|K-K^\La|\le\tau_0\frac d{\sinh d}$. For $q$ beyond the computed range $|f_q(s)|\le\tanh^q(s/2)\prod_{k\le q}(1+\frac{p^2}{k^2})^{1/2}$, by $q$ partial integrations in the formula of Lemma~\ref{rad}. The rows $l\le L_1$ of $M(W-W^\La)$ have norm at most $4\pi(L_1+1)\int_0^\infty\sinh^2d\,\sup|W-W^\La|\,\frac d{\sinh d}\dd d$.
+\item[(H4)] \emph{Rule in $d$}, step $h'\le\frac{2\pi}{4p+44}$, nodes up to $12$. The error of one element is at most
+\[4\pi\,\frac{e^{4py}}{\cos^4y\,(e^{2\pi y/h'}-1)}\int_\R\cosh^2x\Bigl(\frac x{\sinh x}\Bigr)^4dx ,\]
+because $\frac d{\sinh d}$ is decreasing and log-concave and $d_1+d_3\ge2d$, so $K_0(x_1,x)K_0(x_3,x)\le(\frac d{\sinh d})^2$. The nodes beyond $12$ are bounded with \eqref{fq}.
+\item[(H5)] \emph{Rule in the angle.} Gauss--Legendre, exact for degree $2L+2\La$; it is applied to $W$ itself, which costs $2\int\sup|W-W^\La|$ in the trace norm.
+\item[(H6)] \emph{Rounding.} All $f_l$, $Y_{lm}$, $B_q$ and Gauss data are computed in ball arithmetic and rounded. The sums of products are in double precision with the standard bound $\frac{nu}{1-nu}$ times the sums of absolute values, and $\sum_l(2l+1)f_l^2\le1$.
+\item[(H7)] \emph{Library functions.} It is assumed that the computed value of $K(x_j,x)$ is correct up to $2\cdot10^{-12}\frac{d_j}{\sinh d_j}$, $d_j=d(x_j,x)$, and the weights $\sinh^2d$ up to the relative error $10^{-14}$. (The program computes $d_j$ from $\sinh^2\frac{d_j}2=\sinh^2\frac{d-s}2+\frac{1\mp t}2\sinh s\sinh d$, a sum of nonnegative terms.)
+\end{itemize}
+So this is, as in Section~\ref{sD}, a proof with a written rounding analysis and not interval arithmetic for the whole computation.
+
+\emph{From points to intervals.} We use Lemma~\ref{samp} for $g$ with $\sigma=\frac15$, $\delta=\frac1{10}$ on $[5,100]$\ifwide{} and $\delta=\frac1{14}$ on $[100,160]$\fi, and the constant $C_a$ of Lemma~\ref{strip} for the best $a$ in $\{0.25,0.26,\dots,0.44\}$. The error $R$ is below $0.07$\ifwide{} for the first step and below $0.001$ for the second\fi; compare $g(100)=2.37$. Terms with $|x_k|>1.7$ are bounded by $C_a$ and $|g'|\le C_a/a$. The program \texttt{sampling.py} evaluates the lower bound at $4000$ points in every cell and adds a Lipschitz bound between them. So the result holds for every real $p$ in the interval.
+
+\emph{Result} of a public run. The last line of \texttt{sampling.py} for the interval $[5,100]$ is
+\begin{center}\small\texttt{RESULT equal labels: T(p,...,p) > 0 certified for all p in [5,100]; smallest quotient lower bound/value 0.743 near p=99.6; 985 points}\end{center}
+\ifwide The line for $[100,160]$, with $889$ points, has the smallest quotient \quotB. \fi This proves Theorem~\ref{F} for $5\le p\le\pmax$. The $985$ enclosures are stored in the file \texttt{values\_5\_100.txt}. Some of them, in the form $p^{12}\,T(p,\dots,p)$ and rounded outwards:
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+$p$ & $5$ & $10$ & $20$ & $40$ & $60$ & $80$ & $100$\\\midrule
+lower bound & $0.077$ & $0.102$ & $0.120$ & $0.133$ & $0.139$ & $0.142$ & $0.144$\\
+upper bound & $0.082$ & $0.112$ & $0.138$ & $0.154$ & $0.162$ & $0.166$ & $0.169$\\\bottomrule
+\end{tabular}
+\end{center}
+\emph{Controls.} The same program gives $f(2)$ and $f(5)$ in agreement with Section~\ref{sE}. With cut-offs that are too small ($p=20$) it does not certify a sign. With half of the points \texttt{sampling.py} does not certify the interval $[5.2,99.8]$, and with the wrong sign of the one value $g(50)$ it does not certify $[5,100]$. A floating point program with another centre of expansion gives $p^{12}f(p)=10531$ for $p=4$ and $12030$ for $p=5$; in this unit the enclosure for $p=5$ is $12031\pm318$. There is one certifying program. \qed
+
+\emph{What is open.} We have no proof of $T(p,\dots,p)>0$ for all $p$: by Theorems~\ref{F} and \ref{H} the question is left for $\pmax<p<10^{10^{15}}$. For large equal labels Baez, Christensen and Egan \cite[Section 6]{BCE} predict, in our normalization, $T(p,\dots,p)\sim0.17\,p^{-12}$ from the degenerate configurations. They support this by numerical values and write that the claim ``still requires proof''. A.~Sadahiro \cite{Sa} announced a ``candidate'' proof of $T=n^{-12}(C+O(n^{-\omega}))$ with $C>0$ and some $\omega>0$, uniformly for labels $n+r_{ij}$, $|r_{ij}|\le\frac14$; no number is given from which on $T>0$. We have not checked this manuscript. Theorem~\ref{H} says less, since it gives no asymptotic formula and treats only equal labels; but it gives a number.
 
 \section{Programs}\label{prog}
 The programs are in the public repository
 \begin{center}\url{https://github.com/arhancanli/quantavane-negative-10j-symbols}\end{center}
-Every program ends with a line \texttt{RESULT}. The workflow in the repository runs all of them and fails if a certificate fails or if a control does not give the opposite answer.
+Every program in the table except the C routine \texttt{kern.c} ends with a line \texttt{RESULT}. The workflow \texttt{checks.yml} in the repository runs all of them, \texttt{equal\_large.py} only for three of the $985$ labels, and it fails if a certificate fails or if a control does not give the opposite answer. The workflow \texttt{equal-large.yml} computes all $985$ values for Section~\ref{sH} again, which takes about two hours on $19$ machines, and compares them with the stored values. Appendix~\ref{tail} uses no program.
 \begin{center}\small
 \begin{tabular}{@{}lp{6.6cm}l@{}}\toprule
 program & used for & arithmetic\\\midrule
@@ -436,7 +549,9 @@ program & used for & arithmetic\\\midrule
 \texttt{certify\_window.py} & Theorem \ref{B}(a) & balls\\
 \texttt{float\_check.py} & Table \ref{tab}, comparison of $S$; no theorem & floating point\\
 \texttt{explicit\_symbol.py} & Theorem \ref{D}, enclosures in Table \ref{tab}, the values at the grid points for Theorem \ref{F} & balls, then double\\
-\texttt{equal\_labels.py} & Theorem \ref{F} (calls \texttt{explicit\_symbol.py}) & double with bounds\\
+\texttt{equal\_labels.py} & Theorem \ref{F} for $p\le5$ (calls \texttt{explicit\_symbol.py}) & double with bounds\\
+\texttt{equal\_large.py}, \texttt{kern.c} & Theorem \ref{F} for $p\ge5$, enclosures of $g(p)$ and $g'(p)$ & balls, then double\\
+\texttt{sampling.py} & Theorem \ref{F} for $p\ge5$, from the points to the interval & double with bounds\\
 \texttt{symbols.py} & Table \ref{tab}, comparison with \cite{BaCh}; no theorem & floating point\\
 \texttt{float\_symbols.c} & comparison for Theorem \ref{D}; no theorem & floating point\\\bottomrule
 \end{tabular}
@@ -444,7 +559,390 @@ program & used for & arithmetic\\\midrule
 Ball arithmetic is that of the library Arb \cite{Arb}, used through python-flint. ``Balls, then double'' is explained under ``The arithmetic'' in Section~\ref{sD}. Theorem~\ref{C} uses Theorem~\ref{B} or \ref{D} only through the existence of one negative symbol with strict labels. The two programs for $U$ take $f_l^0$ from different formulas; the programs for $V$ share the recurrence of Lemma~\ref{rad}(i). In \texttt{symbols.py} the functions $f_l$ come from a one-dimensional integral, in \texttt{float\_check.py} from the recurrence. The centre of the spherical harmonics can be moved between $x_1$ and $x_2$; the exact value does not depend on it, and the change measures the error of the cut in $l$.
 
 \section{Search for earlier work}\label{search}
-On 24 December 2026 we looked for an earlier negative value or an earlier answer. We read or searched the text of \cite{BaCh,CC,BCHT,BCE,BS,FL,Pf,Pf2,P,Ch,W,Sa,JOP}, of the 2003 thesis of D.~Oriti (gr-qc/0311066), and of arXiv:gr-qc/0508088, 0704.0278, 0908.4476, 2501.10115 and 2607.22412. We went through the titles of the works that INSPIRE lists as citing \cite{BaCh}, and of those since 2019 that cite \cite{BC,BB,CC,BCHT,BCE,BS,FL,Ch}; the titles in the arXiv listings gr-qc and math-ph from October to 24 December 2026, with a filter; and the answers of INSPIRE full text search, Semantic Scholar, DataCite, Zenodo, HAL, GitHub, MathOverflow and web search to queries on the sign of 10j symbols. None of these contains a negative value or settles the question. \emph{Not opened:} the talk of J.~D.~Christensen at the conference Loops 05 (the server did not answer) and the doctoral theses of J.~W.~Cherrington and I.~Khavkine (not found). On hexagonmath.org we used only the public works interface: it gives the record \cite{Sa} for the word 10j, and nothing for Barrett--Crane and for spin foam. For version 1.1 we asked again, for explicit negative values and for equal labels (INSPIRE full text search, web search, Zenodo, and the titles of the last week in the arXiv listings gr-qc and math-ph, 24 December 2026), and read the Lorentzian sections of \cite{BCE} and \cite{BS}. On GitHub we searched repositories, code, issues and pull requests, and went through the lists of branches and pull requests of about thirty repositories on spin foams, among them \texttt{sl2cfoam}, \texttt{sl2cfoam-next}, \texttt{sl2cfoamxx} and the companion repository of \cite{Sa}. We found no negative value of a Lorentzian 10j symbol and no proof of positivity for given equal labels. We did not open the manuscript \cite{Sa} again. If you know earlier work, please tell us, and it will be credited.
+On 24 December 2026 we looked for an earlier negative value or an earlier answer. We read or searched the text of \cite{BaCh,CC,BCHT,BCE,BS,FL,Pf,Pf2,P,Ch,W,Sa,JOP}, of the 2003 thesis of D.~Oriti (gr-qc/0311066), and of arXiv:gr-qc/0508088, 0704.0278, 0908.4476, 2501.10115 and 2607.22412. We went through the titles of the works that INSPIRE lists as citing \cite{BaCh}, and of those since 2019 that cite \cite{BC,BB,CC,BCHT,BCE,BS,FL,Ch}; the titles in the arXiv listings gr-qc and math-ph from October to 24 December 2026, with a filter; and the answers of INSPIRE full text search, Semantic Scholar, DataCite, Zenodo, HAL, GitHub, MathOverflow and web search to queries on the sign of 10j symbols. None of these contains a negative value or settles the question. \emph{Not opened:} the talk of J.~D.~Christensen at the conference Loops 05 (the server did not answer) and the doctoral theses of J.~W.~Cherrington and I.~Khavkine (not found). On hexagonmath.org we used only the public works interface: it gives the record \cite{Sa} for the word 10j, and nothing for Barrett--Crane and for spin foam. For version 1.1 we asked again, for explicit negative values and for equal labels (INSPIRE full text search, web search, Zenodo, and the titles of the last week in the arXiv listings gr-qc and math-ph, 24 December 2026), and read the Lorentzian sections of \cite{BCE} and \cite{BS}. On GitHub we searched repositories, code, issues and pull requests, and went through the lists of branches and pull requests of about thirty repositories on spin foams, among them \texttt{sl2cfoam}, \texttt{sl2cfoam-next}, \texttt{sl2cfoamxx} and the companion repository of \cite{Sa}. We found no negative value of a Lorentzian 10j symbol and no proof of positivity for given equal labels. For version 1.1 we did not open the manuscript \cite{Sa} again.
+
+\emph{For version 1.2} we asked again, on 24 December 2026, for the sign of equal-label symbols, for explicit bounds and for remainder terms. We read the titles of the works that INSPIRE lists as citing \cite{BaCh} (all $28$), \cite{BCE} (those since 2016, $12$) and \cite{BS} (those since 2019, $19$), the citing works of \cite{BCE} since 2024 in Semantic Scholar, and the answers of Zenodo, HAL, OpenAlex and two web searches. On GitHub we searched repositories, issues and pull requests since July 2026 for 10j symbols and for the Barrett--Crane model, and looked at all branches, pull requests, issues and releases of the companion repository of \cite{Sa}. We opened the record page of \cite{Sa}: version 2 is the current one, and neither the page nor the companion record on Zenodo names a number from which on the integral is positive. In the arXiv listing gr-qc of the week before 24 December we searched $250$ of $315$ titles by key words. \emph{Not reached:} the listing math-ph of this week (the server refused the request) and MathOverflow. We found no earlier explicit interval of equal labels on which positivity is proved, and no explicit bound for large equal labels. If you know earlier work, please tell us, and it will be credited.
+
+\appendix
+\section{Equal labels: proof of Theorem \ref{H}}\label{tail}
+Positivity of $T(p,\dots,p)$ for large $p$, without an explicit bound, was claimed first by A.~Sadahiro \cite{Sa}, and so was the positivity of the leading coefficient by means of a positive definite regulator; that manuscript uses a Gaussian, we use $(1-|u|/S)_+^2$ in Section~\ref{aflat}. That the leading term comes from the degenerate configurations, where all distances are of the order $1/p$ and the space is almost flat, is the prediction of Baez, Christensen and Egan \cite{BCE}. The proof below does not depend on \cite{Sa}. No program is used. The constants are rounded up without care, so that they can be checked by hand; this and the small gain in Lemma~\ref{lred} make $p_0$ so large.
+
+\emph{The idea.} The symbol is an integral over $r=d(x_1,x_3)$ of $\Tr M(r)^3$. The bound $|M|\,\nn M2^2$ has the size $(pr)^{-2}$ times logarithms, and with it the integral just fails to converge: every octave of $pr$ contributes the same. Any gain $(pr)^{-\eta}$ is enough. It comes from the oscillation of $W$. In the coordinates $\alpha=\frac{d_1+d_3}2$, $\beta=\frac{d_1-d_3}2$, where $d_1$, $d_3$ are the distances from $x_1$ and $x_3$, the measure $W\dd x$ is a difference of two cosines times $d\alpha\dd\beta\dd\phi$, and the wave equation separates. So $M$ is given by one-dimensional Schr\"odinger equations, and the gain is an estimate for them. A few states gain nothing; they are counted. What is left is the part with bounded $pr$, where the space is almost flat, and in flat space a positive definite cut-off gives a positive integral.
+
+\subsection{Notation}
+Let $p\ge10$, all labels equal to $p$, $K=K_p$, $f_l=f_l^p$, $W=K(x_1,\cdot)K(x_3,\cdot)$, $M=M(r)=M(W)$ as in Section~\ref{sH}, and
+\[\widehat M=p^3M,\qquad\Phi=\Tr\widehat M^3,\qquad s=\tfrac r2,\qquad\sigma=\sinh s,\qquad\kappa=\cosh s,\]
+\[P=p\,\sigma,\qquad\tilde P^2=(1+p^2)\sigma^2=P^2+\sigma^2 .\]
+(In Section~\ref{sD} the letter $P$ was a label, and in Section~\ref{sH} the letter $\sigma$ was a width.) By \eqref{eqf}
+\begin{equation}\label{aF}
+\begin{gathered}F(p):=p^{12}(2\pi^2)^4\,T(p,\dots,p)=4\pi p^2\int_0^\infty\sinh r\,\sin(pr)\,\Phi(r)\dd r,\\4\pi p^2\sinh r\dd r=16\pi P\dd P .\end{gathered}
+\end{equation}
+$|\cdot|$ is the operator norm. For $v\ge0$ the spectrum of $M(v)$ is, apart from $0$, that of the integral operator with the kernel $v^{1/2}Kv^{1/2}$. So norms of $M(v)$ can be computed with any centre. If $|w|\le v$, then $-M(v)\le M(w)\le M(v)$. If $-A\le B\le A$, then $|B|\le|A|$ and $\nn B3\le2\nn A3$, because the positive part of $B$ is at most the compression of $A$ to its range, and the same holds for the negative part.
+
+With $L=l(l+1)$ and $u=f_l\sinh d$, \eqref{ode} gives $\frac d{dd}\bigl[u'^2+(p^2-\frac L{\sinh^2d})u^2\bigr]=\frac{2L\cosh d}{\sinh^3d}u^2$, and the bracket tends to $1$ for $d\to\infty$. Hence
+\begin{equation}\label{a2}
+\int_0^\infty\frac{2L\cosh d}{\sinh^3d}\,u^2\dd d\le1,\qquad u^2\le\frac2{p^2}\ \text{ where }\ \sinh^2d\ge\frac{2L}{p^2}.
+\end{equation}
+Let $d_l$ be defined by $\sinh^2d_l=2L/p^2$; for $l\ge1$ we have $\sinh d_l\ge\frac2p$.
+
+\emph{Range of the main estimate:} $P\ge P_1:=10^{10^{12}}$ and $\sigma\le(\ln p)^3$. Then $\kappa\le3(\ln P)^3$, since for $\sigma>1$ we have $P\ge p$. Put $c_P=8+4\ln(1+P)$ and $Q_P=10^{10}(\ln P)^{20}$. For $P\ge P_1$
+\begin{equation}\label{slack}
+Q_P^{100}\le P^{10^{-7}},
+\end{equation}
+because $100\,(10+20\log_{10}(2.31\cdot10^{12}))<2.6\cdot10^4$ and $10^{-7}\cdot10^{12}=10^5$; for larger $P$ there is more room.
+
+\subsection{Separation of variables}
+Let $d_1,d_3$ be the distances of $x$ from $x_1,x_3$, $\alpha=\frac{d_1+d_3}2\ge s$, $\beta=\frac{d_1-d_3}2\in[-s,s]$, $\phi$ the angle around the axis through $x_1$ and $x_3$, and
+\[X=\sinh^2\alpha-\sigma^2,\qquad Y=\sigma^2-\sinh^2\beta,\qquad D=X+Y=\sinh d_1\sinh d_3 .\]
+The angle $\vartheta$ at $x$ satisfies $D\cos\vartheta=\cosh d_1\cosh d_3-\cosh r=X-Y$. So $|\nabla\alpha|^2=\frac{1+\cos\vartheta}2=\frac XD$, $|\nabla\beta|^2=\frac YD$, $\nabla\alpha\cdot\nabla\beta=0$. The circle through $x$ around the axis has the circumference $2\pi R_x$ with $R_x^2=\frac{D^2\sin^2\vartheta}{\sinh^2r}=\frac{4XY}{\sinh^2r}$, and $dx=\frac{\sinh d_1\sinh d_3}{\sinh r}\dd d_1\dd d_3\dd\phi=\frac{2D}{\sinh r}\dd\alpha\dd\beta\dd\phi$. With $\frac12\sinh r=\sigma\kappa$ this gives
+\begin{equation}\label{sep}
+\begin{gathered}D\,\Delta=\partial_\alpha X\partial_\alpha+\partial_\beta Y\partial_\beta+\sigma^2\kappa^2\Bigl(\frac1X+\frac1Y\Bigr)\partial_\phi^2,\\W\dd x=\frac{\cos2p\beta-\cos2p\alpha}{p^2\sinh r}\dd\alpha\dd\beta\dd\phi .\end{gathered}
+\end{equation}
+The coordinates $\alpha,\beta,\phi$ are the spheroidal coordinates with the foci $x_1$ and $x_3$. That the equation $\Delta u+\lambda u=0$ separates in them is classical; Olevski\u{\i} \cite{Ol} classified all such coordinates in spaces of constant curvature.
+
+Fix $m\in\mathbb Z$. Let $S_n$, $n\ge0$, be the real orthonormal eigenfunctions in $L^2(-s,s)$, bounded at both ends, of
+\[HS=-(YS')'+\Bigl[(1+p^2)\sinh^2\beta+\frac{m^2\sigma^2\kappa^2}Y\Bigr]S=\lambda_nS,\qquad E_n:=\lambda_n-\tilde P^2 ,\]
+and let $\rho_n$ be the solution, bounded at $\alpha=s$, of
+\[(X\rho')'+\Bigl[(1+p^2)\sinh^2\alpha-\lambda_n-\frac{m^2\sigma^2\kappa^2}X\Bigr]\rho=0,\qquad\rho_n=\frac{\sin(p\alpha+\gamma_n)}{\sinh\alpha}+o(e^{-\alpha})\quad(\alpha\to\infty).\]
+At the ends the exponents of both equations are $\pm\frac{|m|}2$ in the distance from the end, so a bounded solution behaves like the power $\frac{|m|}2$. We have $\lambda_n\ge m^2\kappa^2$, because $Y\le\sigma^2$. Let $V=\frac1{p^2\sinh d_1\sinh d_3}$, so that $|W|\le V$.
+
+\begin{lemma}\label{lsep}
+In a suitable orthonormal basis $(e_{mn})$ of $\ell^2$ the matrix $M$ is diagonal in $m$, and for fixed $m$
+\[M_{nn'}=\frac{2\pi}{p^4}\bigl[A_{nn'}B_{nn'}-\delta_{nn'}C_n\bigr],\]
+\[A_{nn'}=\int_{-s}^s\cos(2p\beta)\,S_nS_{n'}\dd\beta,\qquad B_{nn'}=\int_s^\infty\rho_n\rho_{n'}\dd\alpha,\qquad C_n=\int_s^\infty\cos(2p\alpha)\,\rho_n^2\dd\alpha .\]
+$M(V)$ is diagonal in the same basis, with entries $\frac{4\pi}{p^4}B_{nn}$. For $n\ne n'$ we have $B_{nn'}=p\,\dfrac{\sin(\gamma_n-\gamma_{n'})}{\lambda_{n'}-\lambda_n}$.
+\end{lemma}
+\begin{proof}
+For $\xi\in\ell^2$ let $\mathcal E\xi=\sqrt{4\pi}\sum f_l(d)Y_{lm}(e)\xi_{lm}$ with centre $O$; then $M(v)=\mathcal E^*v\,\mathcal E$ and $|\mathcal E\xi|\le|\xi|$ pointwise, since $K(x,x)=1$. By \eqref{a2} the mean of $u^2$ over $0\le d\le R$ is at most $\frac2{p^2}+\frac1{Rp^2}$ for every $l$, and it tends to $\frac1{2p^2}$ for $R\to\infty$. Hence for all $\xi,\xi'\in\ell^2$
+\begin{equation}\label{inner}
+\langle\xi,\xi'\rangle=\frac{p^2}{2\pi}\lim_{R\to\infty}\frac1R\int_{d\le R}\overline{\mathcal E\xi}\;\mathcal E\xi'\dd x .
+\end{equation}
+
+\emph{The functions $u_{mn}:=\frac{\sqrt{\sinh r}}p\,\rho_n(\alpha)S_n(\beta)e^{im\phi}$ are of the form $\mathcal Ee_{mn}$.} Off the axis $\Delta u=-(1+p^2)u$ by \eqref{sep}, and $u$ is bounded. The axis has dimension $1$, hence capacity zero in $\HH$, so $u$ is a smooth solution everywhere. Its expansion around $O$ is $\sqrt{4\pi}\sum c_{lm}f_lY_{lm}$. Since $\alpha\ge d$ (the distance from $x$ is convex along geodesics), $u=O(e^{-d})$, so the mean over $d\le R$ of $\sinh^2d\int|u|^2\dd e$ is bounded. By Fatou's lemma $\frac{2\pi}{p^2}\sum|c_{lm}|^2<\infty$.
+
+\emph{They are orthonormal.} In \eqref{inner} we may integrate over $\alpha\le R$ instead of $d\le R$, because $0\le\alpha-d\le s$ and the integrals over shells of bounded width are bounded. With $dx=\frac{2(\sinh^2\alpha-\sinh^2\beta)}{\sinh r}\dd\alpha\dd\beta\dd\phi$ the inner product of $e_{mn}$ and $e_{m'n'}$ is
+\[\frac{p^2}{2\pi}\cdot\frac{\sinh r}{p^2}\cdot2\pi\delta_{mm'}\cdot\frac2{\sinh r}\;\delta_{nn'}\lim_{R\to\infty}\frac1R\int_s^R\sinh^2\alpha\,\rho_n^2\dd\alpha=2\,\delta_{mm'}\delta_{nn'}\cdot\tfrac12 ;\]
+the term with $\sinh^2\beta$ is integrable in $\alpha$ and gives $0$.
+
+\emph{They are complete.} Let $\xi$ be orthogonal to all $e_{mn}$ and $w=\mathcal E\xi$. For fixed $\alpha$ expand $w$ in the complete system $S_n(\beta)e^{im\phi}$, with coefficients $w_{mn}(\alpha)$. From \eqref{sep} and two partial integrations in $\beta$ (without boundary terms, since $Y|\partial_\beta w|\le(DY)^{1/2}|\nabla w|\to0$ and $YS_n'\to0$), $w_{mn}$ solves the equation of $\rho_n$. It is bounded at $\alpha=s$, so $w_{mn}=c_{mn}\rho_n$, and as before $\langle e_{mn},\xi\rangle$ is a non-zero multiple of $c_{mn}$. So all $c_{mn}=0$, $w=0$ and $\xi=0$.
+
+The formulas for $M$ and $M(V)$ follow by inserting $u_{mn}$ in $\int W\overline{u_{mn}}u_{mn'}\dd x$ and $\int V\overline{u_{mn}}u_{mn'}\dd x$, with \eqref{sep} and $V\dd x=\frac2{p^2\sinh r}\dd\alpha\dd\beta\dd\phi$. Finally $\frac d{d\alpha}\bigl[X(\rho_n\rho_{n'}'-\rho_n'\rho_{n'})\bigr]=(\lambda_{n'}-\lambda_n)\rho_n\rho_{n'}$; the bracket is $0$ at $\alpha=s$ and tends to $p\sin(\gamma_n-\gamma_{n'})$.
+\end{proof}
+
+\subsection{Bounds without oscillation}
+\begin{lemma}\label{lB}
+$B_{nn}\le\dfrac{c_P}{\sigma\kappa}$ for all $m$ and $n$. So $|\widehat M|\le p^3|M(V)|\le\dfrac{4\pi c_P}{P\kappa}$, and the same bound holds for $p^3|M(w)|$ if $|w|\le V$.
+\end{lemma}
+\begin{proof}
+If $d_1\le d_3$, then $d_3\ge\max(r-d_1,d_1)$. So $V\le v(d_1)+v(d_3)$ with $v(d)=\frac1{p^2\sinh d\,\sinh\max(r-d,d)}$. With the centre $x_1$ the matrix $M(v(d_1))$ is diagonal with entries
+\[\frac{4\pi}{p^2}\Bigl[\int_0^s\frac{u^2\dd d}{\sinh d\,\sinh(r-d)}+\int_s^\infty\frac{u^2\dd d}{\sinh^2d}\Bigr].\]
+\emph{First integral.} $2\sinh(r-d)\cosh d\ge\sinh r$ for $d\le s$, so it is at most $\frac1{\sigma\kappa}\int_0^su^2\coth d\dd d$. For $d<d_l$ we have $u^2\coth d\le\frac1{p^2}\frac{2L\cosh d}{\sinh^3d}u^2$, in total at most $\frac1{p^2}$ by \eqref{a2}. For $d\ge d_l$ and $l\ge1$ we have $u^2\le\frac2{p^2}$ and $\int_{d_l}^s\coth d\dd d\le\ln\frac\sigma{\sinh d_l}\le\ln\frac P2$ if $s>d_l$. For $l=0$ use $u^2\le\min(d^2,p^{-2})$ and $p\ge10$. So the first integral is at most $\frac{1+2\ln(1+P)}{p^2\sigma\kappa}$. \emph{Second integral.} For $d\ge d_l$ it is at most $\frac2{p^2}(\coth s-1)\le\frac2{p^2\sigma\kappa}$. For $s\le d<d_l$ we write $\frac{u^2}{\sinh^2d}=\frac{2L\cosh d}{\sinh^3d}u^2\cdot\frac{\tanh d}{2L}$ and $\frac{\tanh d}{2L}\le\frac1{p^2\sinh d\cosh d}\le\frac1{p^2\sigma\kappa}$, in total at most $\frac1{p^2\sigma\kappa}$. Add the two centres and compare with Lemma~\ref{lsep}.
+\end{proof}
+
+\begin{lemma}\label{ltail}
+For $R>0$ let $v=\frac{1[d\ge R]}{p^2\sinh^2d}$, $d$ the distance from a point. With this point as centre the entries of the diagonal matrix $M(v)$ are at most $\dfrac{12\pi}{p^4}\min\Bigl(\dfrac1{\sinh R},\dfrac p{\sqrt{2L}}\Bigr)$.
+\end{lemma}
+\begin{proof}
+They are $\frac{4\pi}{p^2}\int_R^\infty\frac{u^2}{\sinh^2d}\dd d$. The part $d\ge d_l$ is at most $\frac2{p^2}(\coth\max(R,d_l)-1)\le\frac2{p^2}\min(\frac1{\sinh R},\frac p{\sqrt{2L}})$. The part $R\le d<d_l$ is empty unless $\sinh R<\frac{\sqrt{2L}}p$, and then it is at most $\sup\frac{\tanh d}{2L}\le\frac{\sinh d_l}{2L}=\frac1{p^2}\frac p{\sqrt{2L}}$ by \eqref{a2}.
+\end{proof}
+
+Let $R_f>0$, $Z=p\sinh R_f$, and split $W=W1[d_1\le R_f]+W1[d_1>R_f]$. Put
+\[\widehat M_Z=p^3M\bigl(W1[d_1\le R_f]\bigr),\qquad P_f=p^3M\bigl(|W|1[d_1>R_f]\bigr),\qquad\text{so }-P_f\le\widehat M-\widehat M_Z\le P_f .\]
+\begin{lemma}\label{lfar}
+If $\sinh R_f\ge8\sigma\kappa^3$ and $Z\ge10$, then $|P_f|\le\dfrac{48\pi\kappa^2}Z$ and $\nn{P_f}3^3\le\dfrac{2(48\pi\kappa^2)^3}Z$.
+\end{lemma}
+\begin{proof}
+$\sinh2r=4\sigma\kappa(2\kappa^2-1)\le8\sigma\kappa^3$, so $R_f\ge2r$. For $d_1\ge2r$ we have $\frac{\sinh d_3}{\sinh d_1}\ge\frac{\sinh(d_1-r)}{\sinh d_1}\ge\frac{\sinh r}{\sinh2r}\ge\frac1{4\kappa^2}$, hence $|W|\le\frac{4\kappa^2}{p^2\sinh^2d_1}$. By Lemma~\ref{ltail} the operator $P_f$ is at most a diagonal one with entries $48\pi\kappa^2\min(\frac1Z,\frac1{\sqrt{2L}})$, and $\sum_l(2l+1)\min(\frac1Z,\frac1{\sqrt{2L}})^3\le\frac{0.66}Z+\frac{1.15}Z$ (terms with $2L\le Z^2$ and $2L>Z^2$).
+\end{proof}
+
+\begin{lemma}\label{lnear}
+$\nn{\widehat M_Z}2^2\le250\,(1+2\ln Z)$ if $Z\ge1$, and $\nn{\widehat M_Z}2^2\le\dfrac{300\,(1+2\ln Z)}{P\kappa}$ if also $P\ge100$. For $R_f=\infty$, that is for $\widehat M$ in place of $\widehat M_Z$, the same holds with $\ln(2+p)$ in place of $\ln Z$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{hsx}, $\nn{\widehat M_Z}2^2=p^6\sum_q(2q+1)f_q(r)^2B_q$, now with $\sin(pd)1[d\le R_f]$ in place of $\sin pd$ in $\alpha_q$. As in the proof of Lemma~\ref{lq}, with $0\le\theta(\lambda)\le\frac{\pi^2}{p^2\lambda}$, we have $B_q\le\frac{4\pi^3}{p^2}\langle\psi,H_q^{-1/2}\psi\rangle$, where $\psi=\frac1p\sin(pd)1[d\le R_f]f_q$ and $H_q=-\frac{d^2}{dd^2}+\frac{q(q+1)}{\sinh^2d}$. For $q\ge1$ operator monotonicity gives $H_q^{-1/2}\le\frac{\sinh d}{\sqrt{q(q+1)}}$ and
+\[p^6B_q\le\frac{4\pi^3p^2}{\sqrt{q(q+1)}}\int_0^{R_f}\frac{u^2}{\sinh d}\dd d\le\frac{4\pi^3(1+2\ln Z)}{\sqrt{q(q+1)}},\]
+where the integral is split at $d_q$ as in Lemma~\ref{lB}. For $q=0$ Hardy's inequality gives $H_0^{-1/2}\le2d$ and
+\[p^6B_0\le8\pi^3\int_0^{R_f}\frac{d\sin^4pd}{\sinh^2d}\dd d\le8\pi^3\,(1+\ln Z)\]
+(split at $d=\frac1p$). With $\sum(2q+1)f_q(r)^2=1$ this is the first bound. For the second put $Z_r=p\sinh r=2P\kappa$. By \eqref{a2} $f_q(r)^2\le\frac2{Z_r^2}$ for $2q(q+1)\le Z_r^2$. So $\sum_{q\ge1}\frac{(2q+1)f_q(r)^2}{\sqrt{q(q+1)}}\le\frac2{Z_r^2}\bigl(\sqrt2\,Z_r+\tfrac14\bigr)+\frac{\sqrt2}{Z_r}\le\frac{4.5}{Z_r}$, and $f_0(r)^2\le Z_r^{-2}$. Finally $4\pi^3\cdot\frac{4.5}2<280$. For $R_f=\infty$ use $\int_{d_q}^\infty\frac{\dd d}{\sinh d}=\ln\coth\frac{d_q}2\le\ln(p+\frac1p)$, and for $q=0$ $\int_{1/p}^\infty\frac{\dd d}{\sinh d}\le\ln2+\ln(2+p)$.
+\end{proof}
+
+\begin{lemma}\label{llarge}
+(i) For $y_1\ge1$ the integral of $\rho_n^2\dd\alpha$ over $\{X\ge y_1\sigma^2\}$ is at most $\dfrac{18\,\kappa}{\sigma\sqrt{y_1}}$.
+
+(ii) Let $P\ge P_1$ and $\sigma\le(\ln p)^3$. If $E_n\ge\frac12P^{2.004}$, then $B_{nn}\le Q_P\,P^{-0.002}/\sigma$.
+\end{lemma}
+\begin{proof}
+(i) If $X\ge y_1\sigma^2$, then $\alpha\ge\alpha_1$ with $\sinh^2\alpha_1=\sigma^2(1+y_1)$, and $d_1,d_3\ge\alpha-s\ge R:=\alpha_1-s$. So on this set $V\le\sum_{j=1,3}\frac{1[d_j\ge R]}{p^2\sinh^2d_j}$, and by Lemmas~\ref{lsep} and \ref{ltail} the integral is at most $\frac{p^4}{4\pi}\cdot2\cdot\frac{12\pi}{p^4\sinh R}=\frac6{\sinh R}$. Here
+\[\sinh R=\kappa\sinh\alpha_1-\sigma\cosh\alpha_1=\frac{\sigma\,y_1}{\kappa\sqrt{1+y_1}+\sqrt{\kappa^2+\sigma^2y_1}}\ge\frac{\sigma\sqrt{y_1}}{3\kappa}.\]
+(ii) This uses \eqref{vir} below, for $\rho_n$, with $w=4(1-y/Y_b)_+^2$ and $Y_b=E_n/(2\tilde P^2)\ge2$. On the support $E_n-\tilde P^2y\ge\frac12E_n$, and $|\operatorname{Lap}w|\le72\kappa^2Y_b$. So the integral of $\rho_n^2$ over $\{y\le\frac12Y_b\}$ is at most $\frac{72\kappa^2Y_b}{E_n}=\frac{36\kappa^2}{\tilde P^2}$ times the integral over $\{y\le Y_b\}$, that is at most $\frac{36\kappa^2}{P^2}\cdot\frac{c_P}{\sigma\kappa}$. The rest is (i) with $y_1=\frac12Y_b\ge\frac19P^{0.004}$.
+\end{proof}
+
+
+\subsection{Reduction to windows of the separation constant}
+From here to Lemma~\ref{lcount} let $P\ge P_1$ and $\sigma\le(\ln p)^3$. Put
+\[\eps=P^{-0.04},\qquad\mu=P^{1.001},\qquad k_0=P^{-0.955},\qquad E_0=P^{1.12},\qquad E_1=P^{2.004},\]
+\[Y_c=P^{2\cdot10^{-5}},\qquad M_1^2=100\,Y_cE_0,\qquad M_0=|m|\kappa,\qquad Z=P^{2.01}\ \text{ in Lemmas \ref{lfar} and \ref{lnear}}.\]
+Cut the line of the numbers $E$ into intervals $I_j$ of length $\mu$ with centres $E^{(j)}$. For fixed $m$ let $\Pi_j$ be the projection to the span of the $e_{mn}$ with $E_n\in I_j$; we identify $e_{mn}$ with $S_n$, so $\Pi_j$ is also a spectral projection of $H$. A window $(m,j)$ is \emph{exceptional} if $|E^{(j)}|<E_0$ and $M_0<M_1$, it is \emph{far} if $E^{(j)}>E_1$, and otherwise it is \emph{good}. Since $\lambda_n\ge0$, always $E_n\ge-\tilde P^2$.
+
+\begin{lemma}\label{lprop}
+Let the window $j'$ be good and $|j-j'|\le1$, and let $U$ be the multiplication by $e^{2ip\beta}$ or $e^{-2ip\beta}$ on $L^2(-s,s)$. Then $|\Pi_jU\Pi_{j'}|\le P^{-0.001}$. If $E_n$ is in a good window, then $|C_n|\le\dfrac{c_P}{\sigma\kappa}P^{-0.001}+\dfrac{18\kappa}\sigma P^{-10^{-5}}$.
+\end{lemma}
+The proof is in Sections \ref{amodel} to \ref{aproof}.
+
+\begin{lemma}\label{lred}
+Let $\Pi_{ex}$ be the projection to all exceptional windows of all $m$. Then $|\widehat M(1-\Pi_{ex})|\le Q_P^2\,P^{-1-10^{-5}}$.
+\end{lemma}
+\begin{proof}
+\emph{Far windows.} From $|W|\le V$ we get $|\langle\xi,\widehat M\xi'\rangle|\le\langle\xi,M'\xi\rangle^{1/2}\langle\xi',M'\xi'\rangle^{1/2}$ with $M'=p^3M(V)$, which is diagonal with entries $\frac{4\pi}pB_{nn}$. By Lemmas \ref{lB} and \ref{llarge}(ii) the norm of $\widehat M$ on the far windows is at most $\frac{4\pi}P(c_PQ_P)^{1/2}P^{-0.001}$.
+
+\emph{Good windows.} Let $\eta$ be the even function with $\eta(x)=1-6x^2+6x^3$ for $0\le x\le\frac12$, $\eta(x)=2(1-x)^3$ for $\frac12\le x\le1$ and $\eta(x)=0$ for $x\ge1$. Up to a factor it is the convolution of a triangle function with itself, so its Fourier transform is nonnegative and $\bigl(\eta(\frac{\lambda_n-\lambda_{n'}}\mu)\bigr)_{nn'}$ is positive semidefinite. Write $\circ$ for the entrywise product and split $A\circ B=A\circ(B\circ\eta)+A\circ B\circ(1-\eta)$.
+
+(a) By Lemma~\ref{lsep} the entries of the second part are $-\frac p\mu A_{nn'}\sin(\gamma_n-\gamma_{n'})\,\zeta(\frac{\lambda_n-\lambda_{n'}}\mu)$ with $\zeta(x)=\frac{1-\eta(x)}x$, $\zeta(0)=0$. Write $\zeta(x)=\int\hat\zeta(t)e^{itx}\dd t$. The Cauchy--Schwarz inequality with the weight $c^2+t^2$ and the best $c$ gives $\int|\hat\zeta|\le(\nn\zeta2\nn{\zeta'}2)^{1/2}<2.9$. The factors $e^{it\lambda_n/\mu}$ and $e^{i\gamma_n}$ are unitary diagonal matrices, and $|A|\le1$. So the norm of the second part is at most $\frac{3p}\mu$.
+
+(b) $B$ is a Gram matrix. So $B\circ\eta$ is positive semidefinite, with diagonal entries $B_{nn}\le\frac{c_P}{\sigma\kappa}$. For a positive semidefinite $G$ with diagonal entries at most $c$ we have $|X\circ G|\le c\,|X|$ for every $X$, also for a block $X$ completed by zeros. Only the blocks with $|j-j'|\le1$ of $A\circ(B\circ\eta)$ are not zero. So by Lemma~\ref{lprop} its norm on the good windows is at most $\frac{3c_P}{\sigma\kappa}P^{-0.001}$.
+
+(c) The matrix $(\delta_{nn'}C_n)$ is diagonal; use Lemma~\ref{lprop}.
+
+Multiply the sum of (a), (b), (c) by $\frac{2\pi}p$. This gives $\frac{2\pi}P\bigl[3P^{-0.001}+4c_PP^{-0.001}+18\kappa P^{-10^{-5}}\bigr]$. Add the far windows and use \eqref{slack}.
+\end{proof}
+
+\subsection{The model problem}\label{amodel}
+Both one-dimensional equations have the same form. On the \emph{side} $\beta$ put $v=(Y/\sigma^2)^{1/2}$ and $d\theta=Y^{-1/2}d\beta$; on the \emph{side} $\alpha$ put $v=(X/\sigma^2)^{1/2}$ and $d\theta=X^{-1/2}d\alpha$. In both cases $y=v^2$, a prime is $\frac d{d\theta}$, and $d\beta=\sigma v\dd\theta$, respectively $d\alpha=\sigma v\dd\theta$. One finds
+\begin{equation}\label{vq}
+v'^2=q(y),\quad vv''=y\,q_y,\qquad q=\begin{cases}(1-y)(\kappa^2-\sigma^2y),&0\le y\le1\ (\text{side }\beta),\\(1+y)(\kappa^2+\sigma^2y),&0\le y<\infty\ (\text{side }\alpha),\end{cases}
+\end{equation}
+and both equations become, in $L^2(v\dd\theta)$,
+\begin{equation}\label{mod}
+H_1\psi:=-v^{-1}(v\psi')'+\Bigl(\frac{M_0^2}{v^2}-\tilde P^2v^2\Bigr)\psi=-\tau|E|\,\psi+\mathcal R,
+\end{equation}
+where $\tau=-\operatorname{sgn}E$ on the side $\beta$ and $\tau=+\operatorname{sgn}E$ on the side $\alpha$.
+\emph{Side $\beta$:} $\psi=\sigma^{1/2}S$ with a unit vector $S$ in the range of $\Pi_j$, $|j-j'|\le1$, $j'$ good, and $E=E^{(j')}$. Then $\int|\psi|^2v\dd\theta=1$ and $\nn{\mathcal R}{}\le2\mu$. \emph{Side $\alpha$:} $\psi=(\sigma^2\kappa/c_P)^{1/2}\rho_n$, $E=E_n$ in a good window, $\mathcal R=0$. Then $\int\psi^2v\dd\theta\le1$ by Lemma~\ref{lB}, and only the part $y\le8Y_c$ is used. We call $\int|\psi|^2v\dd\theta$ over a set the \emph{mass} of the set. All norms $\nn\cdot{}$ and integrals without a measure refer to $v\dd\theta$. The functions $2p\beta$ and $2p\alpha$ have the derivative $2Pv$ in $\theta$.
+
+With $Y_m=1$ on the side $\beta$, $Y_m=8Y_c$ on the side $\alpha$, and $k_*=\kappa(1+Y_m)\le10\kappa Y_c$ we have for $y\le Y_m$
+\begin{equation}\label{kstar}
+|v'|\le k_*,\qquad|q|,\ |q_y|,\ |q_{yy}|,\ |vv''|\le3k_*^2 .
+\end{equation}
+\emph{The sign $\lesssim$.} $A\lesssim B$ means $A\le CB$, where $C$ is a number below $10^{1000}$ times a product of at most $40$ factors from $\{\kappa,k_*,1+Y_m,\ln P,c_P\}$. Each factor is at most $Q_PP^{2\cdot10^{-5}}$, so $C\le P^{0.001}$ by \eqref{slack}. The factors are counted along a whole chain of estimates; no chain below needs more than $20$. So we have to follow only the powers of $P,\eps,k_0,|E|,\mu$ and of the number $w_0$ below.
+
+\subsection{Three identities}
+For a function $w(\theta)$ let $\operatorname{Lap}w=v^{-1}(vw')'$. For $w=w(y)$ we have $w'=2vv'w_y$ and
+\begin{equation}\label{lap}
+\operatorname{Lap}w=4q\,w_y+2y\,q_y\,w_y+4y\,q\,w_{yy}.
+\end{equation}
+In (i) and (ii) the functions $w$ and $F$ are smooth in $y$ near $v=0$ (piecewise $C^2$ with continuous first derivative is enough for $w$), and on the side $\alpha$ they have compact support.
+\begin{lemma}\label{lid}
+Let $\psi$ satisfy \eqref{mod}.
+
+(i) For real $w$
+\begin{equation}\label{vir}
+\int w|\psi'|^2=\int w\Bigl(-\tau|E|+\tilde P^2y-\frac{M_0^2}y\Bigr)|\psi|^2+\frac12\int(\operatorname{Lap}w)|\psi|^2+\operatorname{Re}\int w\,\overline\psi\,\mathcal R .
+\end{equation}
+(ii) Let $F=O(v)$ be real, $\varphi=v^{-1}(vF)'$ and $\mathcal G=F\frac d{d\theta}+\frac12\varphi$. Then
+\begin{equation}\label{mult}
+\int\Bigl\{2F'|\psi'|^2-F\Bigl(\frac{M_0^2}{v^2}-\tilde P^2v^2\Bigr)'|\psi|^2-\tfrac12(\operatorname{Lap}\varphi)|\psi|^2\Bigr\}=2\operatorname{Re}\langle\mathcal R,\mathcal G\psi\rangle .
+\end{equation}
+For $F=vv'f(y)$ we have $F'=fq+fyq_y+2yqf_y$, and the second term is $+fq\bigl(\frac{2M_0^2}y+2\tilde P^2y\bigr)|\psi|^2$.
+
+(iii) Let $D_\theta=-i\frac d{d\theta}$, let $U=e^{i\omega}$ with $\omega'=2Pv$, let $t$ be a function of $y$, $b=\frac{vt}{4P}$, $z=b\,(D_\theta-Pv)$ and $g=\frac{M_0^2}{v^2}+\tau|E|-\sigma^2v^2$. Then
+\begin{equation}\label{comm}
+[H_1,Uz]=U\bigl(-v^2tg+Z_1+Z_2+z_3D_\theta+Z_4+z_5\,(H_1+\tau|E|)\bigr),
+\end{equation}
+\begin{align*}
+Z_1&=\tfrac{iP}2\,(4v^2v't+v^3t'),&Z_2&=\tfrac i{4P}\bigl[v't\,(2\tau|E|-4\sigma^2v^2)+2vt'g\bigr],\\
+z_3&=-\tfrac i2v^2t'-\tfrac1{4P}(v't'+vt''),&Z_4&=\tfrac14\bigl[4v'^2t+5vv't'+2vv''t+v^2t''\bigr],\\
+z_5&=v^2t-\tfrac i{2P}(v't+vt').
+\end{align*}
+\end{lemma}
+\begin{proof}
+(i) Multiply \eqref{mod} by $w\overline\psi$, integrate and take the real part. (ii) $\mathcal G$ is antisymmetric in $L^2(v\dd\theta)$, so $\langle\psi,[H_1,\mathcal G]\psi\rangle=2\operatorname{Re}\langle H_1\psi,\mathcal G\psi\rangle=2\operatorname{Re}\langle\mathcal R,\mathcal G\psi\rangle$, and partial integration of the left side gives \eqref{mult}. There are no boundary terms at $v=0$, since $\psi=O(v^{|m|})$ and $F=O(v)$; for $m=0$ the function $\psi$ is smooth in $y$.
+
+(iii) From $U^{-1}\frac d{d\theta}U=\frac d{d\theta}+2iPv$ we get $U^{-1}H_1U-H_1=4P(vD_\theta-iv'+Pv^2)$, so
+\[U^{-1}[H_1,Uz]=[H_1,z]+4P\,(vD_\theta-iv'+Pv^2)\,z .\]
+Use $[H_1,b]=-2ib'D_\theta-b''-\frac{v'}vb'$, $[H_1,D_\theta]=(\frac{v'}v)'D_\theta+i\bigl(\frac{M_0^2}{v^2}-\tilde P^2v^2\bigr)'$ and $D_\theta^2=(H_1+\tau|E|)-g+P^2v^2+i\frac{v'}vD_\theta$. The terms with $P^3$ cancel, and collecting the others gives
+\begin{align*}
+&-4Pbvg+2iP^2v^{-1}(v^3b)'+i(2b'g+bg')+\bigl[2iP(bv'-vb')+\tfrac{v'}vb'-b''+b(\tfrac{v'}v)'\bigr]D_\theta\\
+&\quad+P\bigl[3b'v'+vb''+b(v''+\tfrac{v'^2}v)\bigr]+(4Pbv-2ib')(H_1+\tau|E|).
+\end{align*}
+Now insert $b=\frac{vt}{4P}$. In $2b'g+bg'$ the terms $\pm2M_0^2\,v't/v^2$ cancel.
+\end{proof}
+
+\subsection{Mass near the end and near the resonance}
+In this section $|E|\ge\frac12E_0$, and if $\tau=-1$ also $|E|\le2E_1$. This holds for all good windows with $|E^{(j')}|\ge E_0$: on the side $\beta$ by definition, on the side $\alpha$ because $|E_n-E^{(j')}|\le\mu$, and because $\tau=-1$ means $E_n<0$, $|E_n|\le\tilde P^2$ there. Put
+\[w_0=\frac{M_0^2}{|E|},\qquad e_1=7\eps^{1/2}=7P^{-0.02},\qquad v_E=\min\Bigl(1,\frac{|E|^{1/2}}P\Bigr),\qquad Q_E=\max(P|E|^{1/2},|E|)=\frac{|E|}{v_E}.\]
+\emph{Cuts on the side $\alpha$.} The multipliers $f$ get a fixed smooth factor that is $1$ for $y\le3Y_c$ and $0$ for $y\ge4Y_c$, the weights $w$ which are not of compact support a factor that is $1$ for $y\le4Y_c$ and $0$ for $y\ge8Y_c$. The terms with derivatives of these factors live where $y\ge3Y_c\ge1$ and are $\lesssim$ the terms that are kept: there $f\le v_E$ in Lemma~\ref{lmass} and $f\lesssim e_1e$ in Lemma~\ref{lres}, so the new part of $F'$ is $\lesssim v_E\le w_1$ in the first case and $\lesssim e_1e\le e_1w_e$ in the second.
+
+\begin{lemma}\label{lmass}
+The mass of $\{y\le k_0\}$ is at most $P^{-0.03}$.
+\end{lemma}
+\begin{proof}
+\emph{Case $\tau=+1$.} Use \eqref{vir} with $w=4(1-\frac y{2k_0})_+^2$. On the support $-|E|+\tilde P^2y\le-\frac12|E|$, since $P^2k_0\ll E_0$. So $\frac12|E|\int w|\psi|^2\le\frac12\sup|\operatorname{Lap}w|+8\mu\lesssim k_0^{-1}+\mu$, and the mass is $\lesssim P^{0.955-1.12}+P^{1.001-1.12}$.
+
+\emph{Case $\tau=-1$.} Let $v_0^2=2k_0\le v_E^2$ and $f=[(y+v_0^2)(1+y/v_E^2)]^{-1/2}$. From $F'=fq\bigl[1-\frac y{y+v_0^2}-\frac y{y+v_E^2}\bigr]+fyq_y$, $\frac{fy}{y+v_E^2}\le\frac{v_E}{y+v_E^2}$ and $fy\le v_E$ we get
+\begin{equation}\label{f1}
+F'\ge\frac{fq\,v_0^2}{y+v_0^2}-Ck_*^2\,w_1,\qquad w_1=\frac{v_E}{y+v_E^2}+v_E .
+\end{equation}
+By \eqref{vir}
+\begin{equation}\label{f2}
+\begin{aligned}\int w_1|\psi'|^2&\le\sup w_1(|E|+\tilde P^2y)+\sup|\operatorname{Lap}w_1|+2\mu\sup w_1\\&\lesssim Q_E+v_E^{-3}+\frac\mu{v_E}\lesssim Q_E .\end{aligned}
+\end{equation}
+Indeed $\frac{|E|}{v_E}=Q_E$, $P^2v_E\le Q_E$, $v_E^{-3}=\max(1,\frac{P^3}{|E|^{3/2}})\le Q_E$ since $|E|\ge P$, and $\mu\le|E|$. A derivative of $f$ in $y$ costs at most a factor $\frac C{y+v_0^2}$. So $|\varphi|\lesssim f$ and $|\operatorname{Lap}\varphi|\lesssim\frac f{y+v_0^2}\le v_0^{-3}$. Moreover $F^2=yqf^2\le k_*^2\frac{v_E^2}{y+v_E^2}\le k_*^2v_Ew_1$, hence $\nn{F\psi'}{}^2\lesssim v_EQ_E=|E|$ and $\nn{\mathcal G\psi}{}\lesssim|E|^{1/2}+v_0^{-1}\lesssim|E|^{1/2}$. On $\{y\le v_0^2\}$ we have $f\ge\frac1{2v_0}$ and $q\ge\frac12\kappa^2$. So \eqref{mult} gives
+\begin{equation}\label{f3}
+\frac1{v_0}\int_{y\le v_0^2}\Bigl(|\psi'|^2+\frac{M_0^2}y|\psi|^2\Bigr)\lesssim Q_E+v_0^{-3}+\mu|E|^{1/2}.
+\end{equation}
+Now \eqref{vir} with $w=4(1-y/v_0^2)_+^2$ gives $|E|\int w|\psi|^2\le\int w\bigl(|\psi'|^2+\frac{M_0^2}y|\psi|^2\bigr)+\frac{Ck_*^2}{v_0^2}+8\mu$. So the mass is
+\[\lesssim v_0\max\Bigl(\frac P{|E|^{1/2}},1\Bigr)+\frac{v_0\,\mu}{|E|^{1/2}}+\frac1{v_0^2|E|}+\frac\mu{|E|}\lesssim P^{-0.0375}+P^{-0.0365}+P^{-0.165}+P^{-0.119}.\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{lres}
+Let $\tau=-1$. The mass of $\Omega=\{|y-w_0|\le e_1w_0,\ k_0\le y\le2Y_c\}$ is at most $P^{-0.004}$.
+\end{lemma}
+\begin{proof}
+We may assume that $\Omega$ is not empty. Then $w_0\ge\frac12k_0$, and $w_0\le1.1$ on the side $\beta$, $w_0\le2.1\,Y_c$ on the side $\alpha$.
+
+\emph{(A) $w_0\le40e_1|E|/P^2$.} Repeat the proof of Lemma~\ref{lmass} with $v_0^2=4w_0$. We have $v_0\le v_E$, because $160e_1\le1$ and $320e_1P^{0.004}\le1$, and $v_0^{-1}\le(2k_0)^{-1/2}$. So \eqref{f3} holds again. On $\Omega$ we have $y\le v_0^2$ and $\frac{M_0^2}y=\frac{|E|w_0}y\ge\frac12|E|$. So the mass is $\lesssim v_0\bigl[\max(\frac P{|E|^{1/2}},1)+\frac\mu{|E|^{1/2}}\bigr]+\frac1{v_0^2|E|}$. With $v_0\lesssim e_1^{1/2}|E|^{1/2}/P$ this is $\lesssim e_1^{1/2}\bigl(1+\frac{|E|^{1/2}}P+\frac\mu P\bigr)+P^{-0.165}\lesssim P^{-0.01+0.002}$.
+
+\emph{(B) $w_0\ge40e_1|E|/P^2$, and $w_0\le\frac12$ on the side $\beta$.} Put
+\[\delta_1=e_1w_0,\qquad\Sigma(y)=\tfrac\pi2+\arctan\tfrac{y-w_0}{\delta_1},\qquad e=\max(v_E,w_0^{1/2}),\]
+\[f=e_1\Sigma f_0,\qquad f_0=\bigl[(y+w_0)(1+y/e^2)\bigr]^{-1/2},\]
+$Q_w=\max(Q_E,P^2w_0^{1/2})$ and $p_*=\max(|E|^{1/2},Pw_0^{1/2})$; note $Pp_*\le Q_w$. With $F_0=vv'f_0$ we have $F'=e_1\Sigma F_0'+2e_1yq\,\Sigma_yf_0$. As in \eqref{f1} and \eqref{f2}, $F_0'\ge-Ck_*^2w_e$ with $w_e=\frac e{y+e^2}+e$, and $\int w_e|\psi'|^2\lesssim Q_w$. On $2\Omega:=\{|y-w_0|\le2\delta_1\}$ we have $\Sigma_y\ge\frac1{5\delta_1}$, $q\ge\frac{\kappa^2}{10}$ and $f_0\ge\frac1{3w_0^{1/2}}$, so $2e_1yq\Sigma_yf_0\ge0.01\,w_0^{-1/2}$. The largest term of $\operatorname{Lap}\varphi$ is of the size $e_1y^2\Sigma_{yyy}f_0$; so
+\[|\varphi|\lesssim w_0^{-1/2},\qquad|\operatorname{Lap}\varphi|\lesssim e_1w_0^2\,\delta_1^{-3}\,w_0^{-1/2}=e_1^{-2}w_0^{-3/2}.\]
+From $F^2\lesssim e_1^2\frac{e^2}{y+e^2}\le e_1^2e\,w_e$ we get $\nn{F\psi'}{}^2\lesssim e_1^2eQ_w\lesssim e_1^2p_*^2$. So \eqref{mult} gives
+\[\int_{2\Omega}|\psi'|^2\lesssim w_0^{1/2}\Bigl[e_1Q_w\Bigl(1+\frac\mu P\Bigr)+e_1^{-2}w_0^{-3/2}+\mu w_0^{-1/2}\Bigr].\]
+On $2\Omega$ we have $|E|+\tilde P^2y-\frac{M_0^2}y=\tilde P^2y+|E|\frac{y-w_0}y\ge\frac12P^2w_0$, because $e_1|E|\le\frac1{40}P^2w_0$. Use \eqref{vir} with a weight that is $1$ on $\Omega$ and $0$ outside $2\Omega$, with $|\operatorname{Lap}w|\lesssim w_0\delta_1^{-2}$. The mass of $\Omega$ is
+\[\lesssim e_1\Bigl(1+\frac\mu P\Bigr)\frac{Q_w}{P^2w_0^{1/2}}+\frac1{e_1^2(w_0P)^2}+\frac\mu{P^2w_0}.\]
+In the first term $\frac{Q_w}{P^2w_0^{1/2}}$ is $1$, or $\frac{|E|^{1/2}}{Pw_0^{1/2}}\le(40e_1)^{-1/2}$, or $\frac{|E|}{P^2w_0^{1/2}}\le(40e_1)^{-1/2}\cdot2P^{0.002}$. So it is $\lesssim e_1^{1/2}P^{0.003}$. The other two are $\lesssim P^{0.04+1.91-2}$ and $P^{1.001+0.955-2}$.
+
+\emph{(C) Side $\beta$, $w_0>\frac12$.} Then $y\ge0.4$ on $\Omega$. The function $y(\theta)$ has its only maximum $1$ at $\beta=0$, $|dy|=2(yq)^{1/2}d\theta$ and $q\ge1-y$. So $\Omega$ is contained in at most two intervals $J$ of $\theta$-length at most $t_0:=3e_1^{1/2}$. Let $\theta_J$ be the middle of $J$, $2J=\{|\theta-\theta_J|\le t_0\}$, and use \eqref{mult} with $F=t_0\arctan\frac{\theta-\theta_J}{t_0}\,\chi(y)$, $\chi=1$ for $y\ge0.3$ and $\chi=0$ for $y\le0.1$. Since $\kappa t_0\ll1$, $y\ge0.3$ on $2J$. We have $|F|\lesssim t_0$, $F'\ge\frac12$ on $2J$, $F'\ge-Ck_*t_0$ everywhere, $|(M_0^2v^{-2}-\tilde P^2v^2)'|\lesssim P^2+M_0^2\lesssim P^{2.004}$ for $y\ge0.1$, $|\varphi|\lesssim1$, $|\operatorname{Lap}\varphi|\lesssim t_0^{-2}$, and $\int|\psi'|^2\lesssim P^{2.004}$ by \eqref{vir} with $w=1$. So
+\[\int_{2J}|\psi'|^2\lesssim t_0P^{2.004}+t_0^{-2}+\mu\,(t_0P^{1.002}+1).\]
+On $2J$ also $|E|\frac{|y-w_0|}y\lesssim P^{2.004}t_0$, which is much smaller than $P^2$. So $|E|+\tilde P^2y-\frac{M_0^2}y\ge0.3P^2$, and \eqref{vir} with a cut function of $\theta$ that is $1$ on $J$ and $0$ outside $2J$ gives a mass $\lesssim t_0P^{0.004}+(t_0P)^{-2}+t_0P^{0.003}+\mu P^{-2}\lesssim P^{-0.01+0.004}$.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{lprop}}\label{aproof}
+\emph{Case 1: $|E^{(j')}|\ge E_0$.} Put $N=w_0+y+k_0$, $a=w_0+\tau y$, $h=\dfrac a{a^2+\eps^2N^2}$ and $t=\dfrac{c(y)\,h}{|E|}$, where $c=1$ on the side $\beta$, and on the side $\alpha$ $c$ is a smooth cut with $c=1$ for $y\le Y_c$ and $c=0$ for $y\ge2Y_c$. Let $\chi_c$ be the indicator function of $\{Y_c\le y\le2Y_c\}$ on the side $\alpha$, where $N\ge1$, and $\chi_c=0$ on the side $\beta$. Then
+\[|h|\le\frac1{2\eps N},\qquad|h_y|\le\frac2{a^2+\eps^2N^2},\qquad|h_{yy}|\le\frac{20}{(\eps N)^3},\qquad|a\,h_y|\le\frac{1.1}{\eps N},\]
+and, with $y\le N$,
+\begin{equation}\label{tt}
+|t|\le\frac1{2|E|\eps N},\quad|t'|\lesssim\frac v{|E|}\Bigl(\frac1{\eps^2N^2}+\frac{\chi_c}{\eps N}\Bigr),\quad|t''|\lesssim\frac1{|E|}\Bigl(\frac1{\eps^3N^2}+\frac{\chi_c}{\eps N}\Bigr).
+\end{equation}
+(The terms with $\chi_c$ are written separately, because $N$ can be large: $w_0$ can be of the order $P^2/E_0$.) Since $v^2g=|E|a-\sigma^2y^2$,
+\begin{equation}\label{err}
+1-v^2tg=1-c+c\Bigl[\chi_r+\frac{\sigma^2y^2h}{|E|}\Bigr],\qquad\chi_r=\frac{\eps^2N^2}{a^2+\eps^2N^2}.
+\end{equation}
+
+\emph{(r) The error $\chi_r$.} If $\tau=+1$, then $a=N-k_0$, so $\chi_r\le4\eps^2$ for $N\ge2k_0$, and otherwise $y\le k_0$. If $\tau=-1$, then $\chi_r\le\eps$ unless $|w_0-y|<\eps^{1/2}N$. In this case either $y<k_0$, or $N\le w_0+2y$, which gives $y\le1.1\,w_0$ and $|y-w_0|\le3.3\,\eps^{1/2}w_0\le e_1w_0$. So on the support of $c$ we have $\chi_r\le4\eps+1[y\le k_0]+1[\Omega]$, and by Lemmas~\ref{lmass} and \ref{lres}
+\[\nn{(c\chi_r)^{1/2}\psi}{}^2\le4\eps+P^{-0.03}+P^{-0.004}\le P^{-0.0035}.\]
+The last term of \eqref{err} is $\lesssim\frac1{\eps|E|}\lesssim P^{-1.08}$.
+
+\emph{($Z_1$)} $\lesssim P(y|t|+v^3|t'|)\lesssim\frac P{|E|}\bigl(\frac1\eps+\frac1{\eps^2}\bigr)\lesssim P^{-0.04}$.
+
+\emph{($Z_2$)} $|v't(2\tau|E|-4\sigma^2y)|\lesssim\frac1{\eps N}$, and $vt'g=\frac{2v'(ch)_y}{|E|}\,v^2g=2v'(ch)_y\bigl(a-\frac{\sigma^2y^2}{|E|}\bigr)\lesssim\frac1{\eps N}+1+\frac1{\eps^2|E|}$, since $|ah|\le1$. So $Z_2\lesssim\frac1{P\eps k_0}=P^{-0.005}$.
+
+\emph{($z_3$)} By \eqref{tt} and $P\eps N\ge P\eps k_0=P^{0.005}\ge1$ we have $|z_3|\lesssim\frac v{|E|\eps^2N}+\frac{\chi_c}{\eps|E|}$. By \eqref{vir} with the weight $\frac y{N^2}$, for which $|\operatorname{Lap}w|\lesssim N^{-2}$ and $w\le\frac1{4k_0}$, and with the weight $1$ (cut on the side $\alpha$)
+\begin{equation}\label{f4}
+\int\frac y{N^2}|\psi'|^2\lesssim\frac{|E|}{k_0}+P^2+\frac1{k_0^2}+\frac\mu{k_0},\quad\int_{y\le2Y_c}|\psi'|^2\lesssim|E|+P^2 .
+\end{equation}
+So $\nn{z_3\psi'}{}^2\lesssim\frac1{E^2\eps^4}\bigl(\frac{|E|}{k_0}+P^2+\frac1{k_0^2}+\frac\mu{k_0}\bigr)+\frac{|E|+P^2}{\eps^2E^2}$. The exponents are $-0.005$, $-0.08$, $-0.17$, $-0.124$ and, for the last term, at most $-0.16$. So $\nn{z_3\psi'}{}\lesssim P^{-0.0025}$.
+
+\emph{($Z_4$)} $\lesssim\frac1{|E|}\bigl(\frac1{\eps k_0}+\frac1{\eps^3k_0}+\frac1\eps\bigr)\lesssim P^{-1.12+0.955+0.12}=P^{-0.045}$.
+
+\emph{($z_5$)} is needed on the side $\beta$ only: $\nn{z_5\mathcal R}{}\lesssim\frac\mu{\eps|E|}\lesssim P^{-0.079}$, since $\frac{|t|}P+\frac{|vt'|}P\lesssim\frac1{\eps|E|}$.
+
+\emph{The commutator, side $\beta$.} For unit vectors $\psi_1$ in the range of $\Pi_j$ and $\psi_2$ in that of $\Pi_{j'}$ we have $\langle\psi_1,[H_1,Uz]\psi_2\rangle=\langle\mathcal R_1,Uz\psi_2\rangle-\langle\psi_1,Uz\mathcal R_2\rangle$ without boundary terms, because $b=O(v)$. Here $\mathcal R_2$ is again in the range of $\Pi_{j'}$. So the modulus is at most $4\mu\sup\nn{z\psi}{}$, $\psi$ a unit vector in the range of $\Pi_{j'}$. From $|b|\le\frac v{8P\eps|E|N}$ and \eqref{f4}
+\[\nn{z\psi}{}\lesssim\frac1{P\eps|E|}\Bigl(P+\frac{|E|^{1/2}}{k_0^{1/2}}+\frac1{k_0}+\frac{\mu^{1/2}}{k_0^{1/2}}\Bigr),\]
+and $\mu$ times this is $\lesssim P^{-0.079}+P^{-0.0415}+P^{-0.124}+P^{-0.101}$.
+
+\emph{Conclusion, side $\beta$.} By \eqref{comm} and \eqref{err}
+\[U=U(1-v^2tg)+U\bigl(Z_1+Z_2+z_3D_\theta+Z_4+z_5(H_1+\tau|E|)\bigr)-[H_1,Uz].\]
+Take the matrix element between $\psi_1$ and $\psi_2$. In the term with $\chi_r$ give one factor $\chi_r^{1/2}$ to each function; so it is at most $P^{-0.0035}$. The other terms are $\lesssim P^{-0.0025}$. The sum is at most $P^{-0.001}$. For $e^{-2ip\beta}$ use the reflection $\beta\to-\beta$, which commutes with $H$.
+
+\emph{Conclusion, side $\alpha$.} Take $\omega=2p\alpha$. The same identity holds between $\psi$ and $\psi$. The commutator gives $0$, because $b$ has compact support and vanishes at $v=0$, and the term with $z_5$ is $0$. Now $C_n=\operatorname{Re}\int e^{2ip\alpha}\rho_n^2\dd\alpha=\frac{c_P}{\sigma\kappa}\operatorname{Re}\int U\psi^2$. So all terms except the one with $1-c$ give at most $\frac{c_P}{\sigma\kappa}P^{-0.001}$. The term with $1-c$ is at most the integral of $\rho_n^2\dd\alpha$ over $\{X\ge Y_c\sigma^2\}$, and this is at most $\frac{18\kappa}{\sigma Y_c^{1/2}}$ by Lemma~\ref{llarge}(i).
+
+\emph{Case 2: $|E^{(j')}|<E_0$ and $M_0\ge M_1$.} Then $|E|\le2E_0$. Put $t=\dfrac{c(y)}{M_0^2+\tau|E|y}$. On the support of $c$ we have $|E|y\le4E_0Y_c\le\frac1{20}M_0^2$. So $t\lesssim M_0^{-2}$, $t'\lesssim vM_0^{-2}$, $t''\lesssim M_0^{-2}$, and $v^2tg=c\,\bigl(1-\frac{\sigma^2y^2}{M_0^2+\tau|E|y}\bigr)$. As before $Z_1\lesssim\frac P{M_0^2}$, $Z_2\lesssim\frac1P$ (since $yg\lesssim M_0^2$ and $t_y\lesssim M_0^{-2}$), $\nn{z_3\psi'}{}\lesssim\frac{(P^2+E_0)^{1/2}}{M_0^2}$, $Z_4\lesssim\frac1{M_0^2}$, and $z_5\mathcal R$ and the commutator are $\lesssim\frac\mu{M_0^2}$. All are $\lesssim P^{1.001-1.12}$, and the conclusion is the same. \qed
+
+
+\subsection{The exceptional windows are few}
+\begin{lemma}\label{lcount}
+The rank $N_{ex}$ of $\Pi_{ex}$ is at most $P^{0.91}$.
+\end{lemma}
+\begin{proof}
+$|m|\le M_0<M_1$, so at most $3M_1=30\,Y_c^{1/2}P^{0.56}$ values of $m$ occur. Fix $m$ and put $E_2=1.1E_0$; all $E_n$ in exceptional windows lie in $[-E_2,E_2]$. By Sturm's theorem $S_n$ has exactly $n$ zeros in $(-s,s)$. So the number of $E_n$ in $[-E_2,E_2]$ is at most $1+z^+-z^-$, where $z^\pm$ is the number of zeros of the eigenfunction with the largest and the smallest such $E_n$. With $d\xi=\sigma\dd\beta/Y=d\theta/v$ the equation of $S$ is
+\[\frac{d^2S}{d\xi^2}+R\,S=0,\qquad R=Ey+\tilde P^2y^2-M_0^2,\qquad d\xi=\frac{|dy|}{2y\,q^{1/2}},\]
+with $q=(1-y)(\kappa^2-\sigma^2y)$. Where $R\ge0$, $R$ increases with $y$. We count the zeros on each half $\beta>0$, $\beta<0$ for $|E|\le E_2$.
+
+\emph{$y\le y_1:=\frac{\kappa^2}{16E_2}$: no zero.} Here $|E+\tilde P^2y|\le2E_2$, because $E_2^2\gg P^2\kappa^2$. Let $\vartheta$ be the $\theta$-distance from the end; $\frac{\kappa\vartheta}2\le v\le\kappa\vartheta$ and $v$ increases. For $m=0$ let $S=1$ at the end. Then $|S'|\le\frac{2E_2}v\int_0^\vartheta v|S|\le2E_2\vartheta\sup|S|$. So for $\vartheta^2\le\frac1{4E_2}$ first $\sup|S|\le\frac43$ and then $S\ge1-\frac43E_2\vartheta^2\ge\frac23$. If $y\le y_1$, then $\vartheta^2\le\frac{4y}{\kappa^2}\le\frac1{4E_2}$. For $m\ne0$ let $S_0>0$ be the solution for $m=0$ with the same $E$, and $S>0$ near the end. The derivative of $v(SS_0'-S'S_0)$ is $-vSS_0M_0^2/v^2$, so this function is negative; at a first zero of $S$ it would be $-vS'S_0\ge0$.
+
+\emph{$y\ge y_1$, $R<1$: at most $2\ln P$ zeros.} The length in $\xi$ of $\{y\ge y_1\}$ is $\int_{y_1}^1\frac{dy}{2yq^{1/2}}\le\ln\frac1{2y_1}+1.5\le1.2\ln P$, since $q\ge\frac{\kappa^2}4$ for $y\le\frac12$ and $q\ge1-y$. By comparison with $S_{\xi\xi}+S=0$ there are at most $1+\frac{1.2}\pi\ln P$ zeros in an interval of $\xi$ where $R<1$.
+
+\emph{$R\ge1$.} Put $S=b\,R^{-1/4}\sin\omega$, $S_\xi=b\,R^{1/4}\cos\omega$. Then $\omega_\xi=R^{1/2}+\frac{R_\xi}{4R}\sin2\omega$. $R$ is monotone on the half and at most $2P^2$. So the number of zeros is $\frac1\pi\int R^{1/2}\dd\xi$ up to an error of at most $1+\frac1{4\pi}\ln(2P^2)$.
+
+So $z^\pm$ is $\frac1\pi\int R_+^{1/2}\dd\xi$ over $\{y\ge y_1\}$ on both halves, up to an error of at most $9\ln P$. The integral increases with $E$. Hence the number of $E_n$ in $[-E_2,E_2]$ is at most
+\[\frac2\pi\int_{y_1\le y\le1}\bigl(R(E_2)_+^{1/2}-R(-E_2)_+^{1/2}\bigr)\frac{dy}{2yq^{1/2}}+20\ln P .\]
+Let $y_x=4\max(\frac{E_2}{P^2},\frac{M_0}P)$. For $y\ge y_x$ we have $R(-E_2)>0$ and $R(E_2)\ge\frac{15}{16}P^2y^2$, so the difference is at most $\frac{2E_2y}{R(E_2)^{1/2}}\le\frac{2.1E_2}P$. For $y\le y_x$ it is at most $(2E_2y)^{1/2}=(2E_2)^{1/2}v$, and the $\theta$-length of $\{y\le y_x\}$ on one half is at most $5y_x^{1/2}$. Together this is at most $100\ln P\,\bigl(\frac{E_2}P+(\frac{E_2M_0}P)^{1/2}+1\bigr)\le P^{0.341}$. Multiply by the number of $m$.
+\end{proof}
+
+\subsection{The bound for large distances}
+\begin{lemma}\label{ltailthm}
+If $P\ge P_1=10^{10^{12}}$ and $\sigma\le(\ln p)^3$, then $\nn{\widehat M}3^3\le P^{-2-0.9\cdot10^{-5}}$.
+\end{lemma}
+\begin{proof}
+Take $Z=P^{2.01}$; then $\sinh R_f=Z/p\ge8\sigma\kappa^3$. We have $\nn{\widehat M}3^3\le9\bigl(\nn{\widehat M-\widehat M_Z}3^3+\nn{\widehat M_Z\Pi_{ex}}3^3+\nn{\widehat M_Z(1-\Pi_{ex})}3^3\bigr)$. By Lemma~\ref{lfar} the first term is at most $8\nn{P_f}3^3\le Q_P^2P^{-2.01}$. The second is at most $N_{ex}|\widehat M_Z|^3\le P^{0.91}(Q_P/P)^3$ by Lemmas \ref{lcount} and \ref{lB}. The third is at most
+\[|\widehat M_Z(1-\Pi_{ex})|\;\nn{\widehat M_Z}2^2\le\bigl(|\widehat M(1-\Pi_{ex})|+|P_f|\bigr)\,\frac{Q_P}P\le Q_P^4\,P^{-2-10^{-5}}\]
+by Lemmas \ref{lred}, \ref{lfar} and \ref{lnear}. Now use \eqref{slack}.
+\end{proof}
+
+\begin{lemma}\label{lcor}
+Let $p\ge10^{10^{13}}$, $S\ge1$ and $\bar\chi(x)=1-(1-x)_+^2\le\min(1,2x)$. Then
+\[4\pi p^2\int_0^\infty\sinh r\;\bar\chi\Bigl(\frac{pr}S\Bigr)|\Phi(r)|\dd r\le\frac{10^{30}P_1^3(\ln P_1)^2}S+10^{-30}.\]
+\end{lemma}
+\begin{proof}
+Use \eqref{aF}, $|\Phi|\le\nn{\widehat M}3^3$ and $pr\le2P$.
+
+\emph{(i) $P\le P_1$.} Then $\sigma<1$ is tiny. With $Z=100(1+P)$ Lemmas \ref{lfar} and \ref{lnear} give $\nn{\widehat M}3^3\le4\nn{\widehat M_Z}2^3+32\nn{P_f}3^3\le10^{12}(1+\ln P_1)^2$, and the contribution is at most $16\pi\int_0^{P_1}P\cdot\frac{4P}S\dd P$ times this.
+
+\emph{(ii) $P\ge P_1$, $\sigma\le(\ln p)^3$.} By Lemma~\ref{ltailthm} the contribution is at most $16\pi\int_{P_1}^\infty P^{-1-0.9\cdot10^{-5}}\dd P\le10^7P_1^{-0.9\cdot10^{-5}}=10^{7-9\cdot10^6}$.
+
+\emph{(iii) $\sigma\ge(\ln p)^3$.} By Lemmas \ref{lB} and \ref{lnear} $|\Phi|\le|\widehat M|\,\nn{\widehat M}2^2\le\frac{4\pi c_P}{P\kappa}\cdot\frac{300(1+2\ln(2+p))}{P\kappa}$. So the contribution is at most $10^8\int(\ln p+\ln(1+\sigma))^2\frac{d\sigma}{\sigma^3}\le10^{10}(\ln p)^{-4}<10^{-31}$.
+\end{proof}
+
+\subsection{The flat part is positive}\label{aflat}
+Let $\operatorname{sinc}\rho=\frac{\sin\rho}\rho$. For $u\in\R^3$ let $W_u(x)=\operatorname{sinc}|x|\operatorname{sinc}|x-u|$ on $\R^3$, and let $M_u$ be the operator on $L^2(S^2)$ with the kernel $\frac1{4\pi}\int W_u(x)e^{i(n'-n)\cdot x}\dd x$. This is the limit of $\widehat M$ for $p\to\infty$ with $pr=|u|$ fixed. The proofs of Lemmas \ref{ltail} and \ref{lfar} hold in flat space with $d$ in place of $\sinh d$ and $p=1$: the part of $M_u$ from $|x|>R$ has a $3$-norm of at most $CR^{-1/3}$ for $R\ge\max(10,2|u|)$. So $M_u$ is a limit in the norm $\nn\cdot3$, locally uniformly in $u$, and $\Phi_0(u):=\Tr M_u^3$ is continuous. For $S\ge1$ let
+\[A_S=\int_{\R^3}\operatorname{sinc}|u|\,\Bigl(1-\frac{|u|}S\Bigr)_+^2\Phi_0(u)\dd u=4\pi\int_0^S\rho\,\sin\rho\,\Bigl(1-\frac\rho S\Bigr)^2\Phi_0(\rho)\dd\rho .\]
+\begin{lemma}\label{lflat}
+$A_S\ge10^{-14}$ for all $S\ge10^5$.
+\end{lemma}
+\begin{proof}
+\emph{The cut-off.} The Fourier transform of $(1-|u|)_+^2$ on $\R^3$ is $\frac{4\pi}k\int_0^1\rho(1-\rho)^2\sin k\rho\dd\rho=\frac{8\pi}{k^4}\bigl(2+\cos k-\frac{3\sin k}k\bigr)$. It is nonnegative, because $\frac k3-\frac{\sin k}{2+\cos k}$ is $0$ at $k=0$ and has the derivative $\frac{(1-\cos k)^2}{3(2+\cos k)^2}$. So $(1-\frac{|u|}S)_+^2=\mathbb E\,e^{i\xi\cdot u}$ with a random vector $\xi$. From $\mathbb P(|\xi_j|>\frac2h)\le\frac1h\int_{-h}^h(1-\mathbb E e^{it\xi_j})\dd t\le\frac{2h}S$ with $h=35$ we get $\mathbb P(|\xi|>0.1)\le\frac{210}S$. Also $\operatorname{sinc}|u|=\mathbb E\,e^{i\omega\cdot u}$ with $\omega$ uniform on the unit sphere. Let $g(|K|)$ be the density of $\omega+\xi$ at $K$ ($\omega$ and $\xi$ independent).
+
+\emph{The trace.} Replace $W_u$ by $W_ue^{-|x|^2/2Z^2}$. Since $1-e^{-|x|^2/2Z^2}$ is an average of the functions $1[|x|>t]$ over $t$ with a probability measure that moves to infinity with $Z$, the operators converge to $M_u$ in the norm $\nn\cdot3$, uniformly for $|u|\le S$. In the trace of the cube write every function $\operatorname{sinc}$ as an average of plane waves. The integrals over the three points give Gaussian functions with positive weights, so the trace is $\int e^{iK\cdot u}\mu_Z(dK)$ with a finite positive measure $\mu_Z$. Hence $A_S=\lim_Z(2\pi)^3\int g(|K|)\mu_Z(dK)$. For $Z\to\infty$ and continuous $G\ge0$ we have $\liminf\int G\dd\mu_Z\ge\int G\dd\mu$ with the following measure $\mu$: take $n_1,n_2,n_3$ on $S^2$ with the area measure, $q_1=n_1-n_2$, $q_2=n_2-n_3$, $q_3=n_3-n_1$, independent $N_j$ uniform on the circles $\{N\perp q_j,\ |N|^2=1-\frac14q_j^2\}$, $K=N_1+N_2+N_3$, and the weight $(\frac\pi4)^3\frac1{|q_1||q_2||q_3|}$. Indeed, for one point the average over the plane waves $k,k'$, with a third factor $\frac1{4\pi}$ from the average over $n_j$, is
+\[\frac{(2\pi)^3}{(4\pi)^3}\int_{S^2}\int_{S^2}\delta(k-k'-q)\,(\cdot)\dd k\dd k'=\frac{(2\pi)^3}{(4\pi)^3}\cdot\frac{2\pi}{|q|}\langle\,\cdot\,\rangle=\frac\pi{4|q|}\langle\,\cdot\,\rangle,\]
+with $k'=N-\frac q2$ and the mean $\langle\cdot\rangle$ over the circle, and $q_1+q_2+q_3=0$. On $\{\delta\le|q_j|\le2-\delta\}$ this depends continuously on $q$, so the small Gaussian shift does not matter there; then let $\delta\to0$.
+
+\emph{The lower bound.} $g$ and $\mu$ are invariant under rotations. Let $h_1(k)$ be the density of $|K|$ at $k$ for the measure $\frac{dn_1dn_2dn_3}{|q_1||q_2||q_3|}$ and the uniform $N_j$. Then
+\[A_S\ge(2\pi)^3\Bigl(\frac\pi4\Bigr)^3\;\mathbb P\bigl(0.9\le|\omega+\xi|\le1.1\bigr)\inf_{0.9\le k\le1.1}\frac{h_1(k)}{4\pi k^2},\qquad\mathbb P(\dots)\ge0.99 .\]
+Fix $n_1,n_2,n_3,N_1,N_2$. Put $K_0=N_1+N_2$, let $R_3=|N_3|$ and $w$ the length of the part of $K_0$ orthogonal to $q_3$. Then $|K|^2=a_0+b_0\cos\phi$ with $a_0=|K_0|^2+R_3^2$, $b_0=2R_3w\le4$ and $\phi$ uniform. So the density of $|K|$ at $k$ is $\frac{2k}{\pi\sqrt{b_0^2-(k^2-a_0)^2}}\ge\frac{2k}{4\pi}$ if $|k^2-a_0|<b_0$.
+
+Let $n_1,n_2,n_3$ be within the angle $0.02$ of the vectors $e_1,e_2,e_3$ of an orthonormal basis, and $N_1,N_2$ within the distance $0.08$ of
+\[N_1^0=\tfrac1{\sqrt2}\bigl(ce_3+\tfrac t{\sqrt2}(e_1+e_2)\bigr),\qquad N_2^0=\tfrac1{\sqrt2}\bigl(ce_1+\tfrac t{\sqrt2}(e_2+e_3)\bigr),\qquad c=-0.8,\ t=0.6 .\]
+$K_0^0=N_1^0+N_2^0$ is orthogonal to $e_3-e_1$, $|K_0^0|^2=(c+\frac t{\sqrt2})^2+t^2=0.5012$, and there $a_0=1.0012$. In the neighbourhood $|q_j|$ changes by at most $0.04$ and its direction by at most $0.03$, $|K_0|^2$ changes by at most $0.253$ and $R_3^2$ by at most $0.029$. So $R_3\ge0.686$, $|K_0|\ge0.547$, the part of $K_0$ along $q_3$ is at most $0.182$, $w\ge0.51$ and $b_0\ge0.69$. For $0.9\le k\le1.1$ we have $|k^2-a_0|\le0.21+0.29=0.50<b_0$. The measure of this set: each $n_j$ is in a cap of area at least $1.25\cdot10^{-3}$. The circle of $N_1$ has a radius between $0.68$ and $0.73$ and comes as close as $0.03$ to $N_1^0$, so at least the fraction $0.03$ of it is within $0.08$ of $N_1^0$ (at the angle $\psi$ from the nearest point the squared distance is at most $0.03^2+4\cdot0.708\cdot0.73\,\sin^2\frac\psi2$); the same holds for $N_2$. With $|q_j|\le2$
+\[h_1(k)\ge\frac{0.9}{2\pi}\cdot\frac18\cdot\bigl(1.25\cdot10^{-3}\bigr)^3\cdot0.03^2\ge2\cdot10^{-14},\]
+\[A_S\ge0.99\cdot\frac{248\cdot0.484}{4\pi\cdot1.21}\cdot2\cdot10^{-14}>10^{-14}.\qedhere\]
+\end{proof}
+The bound is very far from the numerical value $A_S\approx2.6\cdot10^4$ for large $S$, which belongs to the constant $0.17$ of \cite{BCE}.
+
+\subsection{End of the proof}
+Let $S=P_1^4$, $Z=S^9$ and $p\ge P_1^{240}=S^{60}=10^{2.4\cdot10^{14}}$. This holds for $p\ge p_0=10^{10^{15}}$. Write $F(p)=F_S+F'$, where $F_S$ has the additional factor $(1-\frac{pr}S)_+^2$ in \eqref{aF}. By Lemma~\ref{lcor} $|F'|\le10^{30}(\ln P_1)^2P_1^{-1}+10^{-30}\le10^{-20}$.
+
+In $F_S$ only $r\le S/p$ occurs. We compare $\Phi(r)$ with $\Phi_0(u)$, $|u|=pr$, in three steps.
+
+\emph{Cut of the points.} Let $\Phi_Z$ be $\Phi$ with $W1[p\sinh d_1\le Z]$ in place of $W$, and in flat space with $W_u1[|x|\le Z]$. The condition of Lemma~\ref{lfar} holds, since $Z\ge8P\kappa^3$. By Lemmas \ref{lfar} and \ref{lnear}
+\[|\Phi-\Phi_Z|\le3\,\nn{\widehat M-\widehat M_Z}3\,\max\bigl(\nn{\widehat M}3,\nn{\widehat M_Z}3\bigr)^2\le10^{20}(\ln S)^4Z^{-1/3},\]
+and the same in flat space. Since $4\pi p^2\int_0^{S/p}\sinh r\,|\sin pr|\dd r\le4\pi S^2$, each of the two changes $F_S$ by at most $S^{-0.9}$.
+
+\emph{Curved and flat distances.} $\Phi_Z$ is an integral over three points in a ball around $x_1$, of nine kernels $K$. Use normal coordinates at $x_1$, multiplied by $p$, and let $\varrho=Z/p$, which is tiny. In the ball of radius $\varrho$ the hyperbolic metric lies between the flat metric and the flat metric times $(\frac{\sinh\varrho}\varrho)^2$, and the ball is convex for both. So $d_{\mathrm{flat}}\le d\le\frac{\sinh\varrho}\varrho d_{\mathrm{flat}}$, and the distances multiplied by $p$ differ by at most $2Z\varrho^2=2Z^3/p^2$. The kernels are $\operatorname{sinc}(pd)\frac d{\sinh d}$, so each of them changes by at most $10Z^3/p^2$. The volume elements change by the factor $1+O(Z^2/p^2)$. The sets $p\sinh d_1\le Z$ and $|x|\le Z$ differ by a shell of volume at most $10Z^5/p^2$. All kernels are at most $1$ in absolute value and the balls have volume at most $5Z^3$. So $\Phi_Z$ changes by at most $10^8Z^{12}/p^2$, and $F_S$ by at most $10^{10}S^2Z^{12}/p^2=10^{10}S^{110}/p^2\le10^{10}S^{-10}$.
+
+\emph{The measure.} $p\sinh r$ in place of $pr$ is a relative change of at most $S^2/p^2$, which is negligible in the same sense.
+
+So $F(p)\ge A_S-10^{-19}\ge10^{-14}-10^{-19}>0$ for every real $p\ge p_0$. This proves Theorem~\ref{H}. \qed
 
 \section*{Use of AI tools}
 Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. The proofs are not formalized in a proof assistant, and nobody outside the project has checked them.
@@ -463,6 +961,7 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{FL} L.~Freidel, D.~Louapre, Asymptotics of $6j$ and $10j$ symbols, Class.\ Quantum Grav.\ 20 (2003) 1267--1294, arXiv:hep-th/0209134.
 \bibitem{JOP} A.~F.~Jercher, D.~Oriti, A.~G.~A.~Pithis, Complete Barrett--Crane model and its causal structure, Phys.\ Rev.\ D 106 (2022) 066019, arXiv:2206.15442.
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
+\bibitem{Ol} M.~N.~Olevski\u{\i}, Triorthogonal systems in spaces of constant curvature in which the equation $\Delta_2u+\lambda u=0$ admits a complete separation of variables, Mat.\ Sb.\ 27(69) (1950) 379--426 (in Russian).
 \bibitem{P} A.~Perez, Spin foam models for quantum gravity, Class.\ Quantum Grav.\ 20 (2003) R43, arXiv:gr-qc/0301113.
 \bibitem{PR} A.~Perez, C.~Rovelli, Spin foam model for Lorentzian general relativity, Phys.\ Rev.\ D 63 (2001) 041501, arXiv:gr-qc/0009021.
 \bibitem{Pf} H.~Pfeiffer, Positivity of relativistic spin network evaluations, Adv.\ Theor.\ Math.\ Phys.\ 6 (2003) 827--846, arXiv:gr-qc/0211106.
